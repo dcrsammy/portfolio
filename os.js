@@ -74,7 +74,7 @@ function sys(id){ for(var i=0;i<SYSTEM.length;i++) if(SYSTEM[i].id===id) return 
 
 /* ================= i18n ================= */
 var I18N={
- en:{file:"File",view:"View",lang:"Language",openWork:"Open work folder",wa:"Message me on WhatsApp",email:"Email me",arrange:"Arrange windows",closeall:"Close all windows",restore:"Restore windows",blueprint:"Blueprint mode",
+ en:{file:"File",view:"View",lang:"Language",openWork:"Open work folder",wa:"Message me on WhatsApp",email:"Email me",book:"Book a 30-minute call",bookShort:"Book a call",bookSub:"30 minutes, pick a time",arrange:"Arrange windows",closeall:"Close all windows",restore:"Restore windows",blueprint:"Blueprint mode",
      caption:"full-stack developer, Lagos",hint:"click an icon to open it",homeSub:"Akomolafe Olawale · full-stack developer, Lagos",langs:"I speak Yoruba, English and Mandarin, and I build in all three.",
      lede:"Online stores, booking and ordering systems, mobile apps and startup MVPs, with payments set up and an admin panel you can run yourself. For businesses in Nigeria, the UK and anywhere else.",
      seeWork:"See my work",workTitle:"Things I've built",fAll:"All",fStore:"Online stores",fApp:"Apps and platforms",fSite:"Business websites",fProgress:"In progress",labTitle:"In the lab",labSub:"Ideas I'm exploring next. Not built yet, but open to the right partner.",
@@ -84,7 +84,7 @@ var I18N={
      sky:{night:"night in Lagos",dawn:"dawn in Lagos",morning:"morning in Lagos",day:"midday in Lagos",golden:"golden hour in Lagos",dusk:"dusk in Lagos"},
      around:"I'm around now. It's {t} in Lagos, so expect a quick reply.",away:"It's {t} in Lagos. Message me and I'll reply first thing in the morning.",
      intro:null},
- yo:{file:"Fáìlì",view:"Wíwò",lang:"Èdè",openWork:"Ṣí àpò iṣẹ́",wa:"Kọ̀wé sí mi lórí WhatsApp",email:"Fi ímeèlì ránṣẹ́",arrange:"Tò àwọn fèrèsé",closeall:"Pa gbogbo fèrèsé",restore:"Dá àwọn fèrèsé padà",blueprint:"Àwòrán ìkọ́lé",
+ yo:{file:"Fáìlì",view:"Wíwò",lang:"Èdè",openWork:"Ṣí àpò iṣẹ́",wa:"Kọ̀wé sí mi lórí WhatsApp",email:"Fi ímeèlì ránṣẹ́",book:"Ṣètò ìpè ìṣẹ́jú 30",bookShort:"Ṣètò ìpè",bookSub:"Ìṣẹ́jú 30, yan àkókò",arrange:"Tò àwọn fèrèsé",closeall:"Pa gbogbo fèrèsé",restore:"Dá àwọn fèrèsé padà",blueprint:"Àwòrán ìkọ́lé",
      caption:"olùgbéjáde sọ́fítíwià, Èkó",hint:"tẹ àmì kan láti ṣí i",homeSub:"Akomolafe Olawale · olùgbéjáde sọ́fítíwià, Èkó",langs:"Mo ń sọ Yorùbá, Gẹ̀ẹ́sì àti Ṣáínà, mo sì ń kọ́ ètò ní àwọn èdè mẹ́tẹ̀ẹ̀ta.",
      lede:"Ilé ìtajà orí ayélujára, ètò ìforúkọsílẹ̀ àti ìbéèrè ọjà, áàpù fóònù àti ọjà àkọ́kọ́ fún àwọn ilé-iṣẹ́ tuntun, pẹ̀lú ìsanwó àti ojú-ìṣàkóso tí o lè lò fúnra rẹ. Fún àwọn oníṣòwò ní Nàìjíríà, UK àti níbikíbi.",
      seeWork:"Wo iṣẹ́ mi",workTitle:"Àwọn ohun tí mo ti kọ́",fAll:"Gbogbo",fStore:"Ilé ìtajà",fApp:"Áàpù",fSite:"Ojú òpó oníṣòwò",fProgress:"Èyí tó ń lọ lọ́wọ́",labTitle:"Nínú yàrá àdánwò",labSub:"Àwọn èrò tí mo ń ronú lé lórí. A kò tíì kọ́ wọn.",
@@ -94,7 +94,7 @@ var I18N={
      sky:{night:"alẹ́ ní Èkó",dawn:"àfẹ̀mọ́jú ní Èkó",morning:"òwúrọ̀ ní Èkó",day:"ọ̀sán ní Èkó",golden:"ìrọ̀lẹ́ ní Èkó",dusk:"àṣálẹ́ ní Èkó"},
      around:"Mo wà níbí báyìí. Agogo {t} ni ní Èkó, màá fèsì kíákíá.",away:"Agogo {t} ni ní Èkó. Kọ̀wé sí mi, màá fèsì ní òwúrọ̀.",
      intro:"Èmi ni Ọláwálé, olùgbéjáde sọ́fítíwià ní Èkó. Mo ń kọ́ ojú òpó wẹ́ẹ̀bù àti áàpù tí àwọn oníṣòwò ń lò lóòótọ́."},
- zh:{file:"文件",view:"显示",lang:"语言",openWork:"打开作品文件夹",wa:"WhatsApp 联系我",email:"发邮件",arrange:"排列窗口",closeall:"关闭所有窗口",restore:"恢复窗口",blueprint:"蓝图模式",
+ zh:{file:"文件",view:"显示",lang:"语言",openWork:"打开作品文件夹",wa:"WhatsApp 联系我",email:"发邮件",book:"预约30分钟通话",bookShort:"预约通话",bookSub:"30分钟，自选时间",arrange:"排列窗口",closeall:"关闭所有窗口",restore:"恢复窗口",blueprint:"蓝图模式",
      caption:"全栈开发者，拉各斯",hint:"点击图标打开",homeSub:"Akomolafe Olawale · 全栈开发者，拉各斯",langs:"我会说约鲁巴语、英语和中文，也能用这三种语言做开发。",
      lede:"网店、预订与点单系统、手机应用和创业产品原型，配好支付功能和可自行管理的后台。服务尼日利亚、英国和世界各地的企业。",
      seeWork:"查看作品",workTitle:"我做过的项目",fAll:"全部",fStore:"网店",fApp:"应用与平台",fSite:"企业网站",fProgress:"进行中",labTitle:"实验室",labSub:"正在构思的下一批想法，尚未开发，欢迎合作。",
@@ -150,7 +150,8 @@ PROJECTS.forEach(function(p){ $("#home-grid").appendChild(iconEl(p,true)); });
 (function dock(){
   var d=$("#dock");
   d.innerHTML='<a class="icon" href="https://wa.me/2348109549274" target="_blank" rel="noopener"><span class="glyph app">WA</span><span class="label">WhatsApp</span></a>'+
-    '<a class="icon" href="mailto:akomssammy@gmail.com"><span class="glyph mail">@</span><span class="label">Email</span></a>';
+    '<a class="icon" href="mailto:akomssammy@gmail.com"><span class="glyph mail">@</span><span class="label">Email</span></a>'+
+    '<a class="icon" href="https://cal.com/olawale-akomolafe/30min" target="_blank" rel="noopener"><span class="glyph app">30</span><span class="label">Book a call</span></a>';
   d.appendChild(iconEl(sys("ask"))); d.appendChild(iconEl(sys("about")));
 })();
 
@@ -534,7 +535,7 @@ function openFromAnswer(ids){
   if(isMobile()){ (ids||[]).forEach(function(id){ if(!win(id)) return; var b=document.createElement("button"); b.type="button"; b.className="openlink"; b.setAttribute("data-open",id); b.textContent="→ open "+$(".title",win(id)).textContent; var p=document.createElement("p"); p.appendChild(b); out.appendChild(p); out.scrollTop=out.scrollHeight; }); return; }
   (ids||[]).forEach(function(id,k){ if(win(id)) setTimeout(function(){ openWin(id); line("→ opened "+$(".title",win(id)).textContent,"opened"); var a=win("ask"); if(a&&!isMobile()) front(a); },500+k*350); });
 }
-function cta(){ linkLine('→ <a href="https://wa.me/2348109549274" target="_blank" rel="noopener">Message Olawale on WhatsApp</a> · <a href="mailto:akomssammy@gmail.com">akomssammy@gmail.com</a>'); }
+function cta(){ linkLine('→ <a href="https://wa.me/2348109549274" target="_blank" rel="noopener">Message Olawale on WhatsApp</a> · <a href="https://cal.com/olawale-akomolafe/30min" target="_blank" rel="noopener">Book a 30-minute call</a> · <a href="mailto:akomssammy@gmail.com">akomssammy@gmail.com</a>'); }
 function localCommand(q){
   var c=q.trim().toLowerCase(), parts=c.split(/\s+/);
   if(c==="tracker"){ openWin("tracker"); line("→ opened tracker.app","opened"); return true; }
@@ -570,7 +571,7 @@ function offline(q){
   if(has(/how long|time|fast|deadline|when/)) return {reply:"It depends on scope, but you see a working preview early rather than waiting for the end. Share what you need and he'll give you a timeline with the quote.",open:["services"],cta:true};
   if(has(/who|about|background|experience/)) return {reply:"Olawale is a full-stack developer in Lagos who studied in China and worked as a retained developer there. He builds stores, booking systems, apps and AI tools, and runs his own ventures.",open:["story"],cta:false};
   if(has(/work|built|portfolio|project|example/)) return {reply:"Here's his work folder: online stores, apps and business websites for clients in Nigeria, the UK and beyond.",open:["work"],cta:false};
-  if(has(/hire|contact|whatsapp|email|talk|start/)) return {reply:"The fastest way is WhatsApp. Tell him what your business does and what you need.",open:["contact"],cta:true};
+  if(has(/hire|contact|whatsapp|email|talk|start|call|meet|book a/)) return {reply:"The fastest way is WhatsApp. Tell him what your business does and what you need. If you'd rather talk it through, book a 30-minute call at a time that suits you.",open:["contact"],cta:true};
   return {reply:"I can tell you what Olawale builds, show you examples, or help you start a project. Try asking about online stores, apps, restaurants, booking sites or pricing.",open:[],cta:false};
 }
 function answer(res){
