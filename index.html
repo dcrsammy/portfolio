@@ -49,6 +49,7 @@
       </div>
     </div>
     <div class="right">
+      <div class="viewsw" role="group" aria-label="View"><button type="button" data-view-set="client" aria-pressed="true" data-i18n="modeClient">Client</button><button type="button" data-view-set="eng" aria-pressed="false" data-i18n="modeEng">Engineering</button></div>
       <span class="sky" id="sky-label" title="The desktop follows the sky in Lagos"></span>
       <span class="city here">LAG <b id="c-lag">--:--</b></span>
       <span class="city">LDN <b id="c-ldn">--:--</b></span>
@@ -66,6 +67,7 @@
 
     <div class="home" id="home">
       <div class="home-hello"><p class="g" id="home-greet">Ẹ n lẹ.</p><p data-i18n="homeSub">Akomolafe Olawale · full-stack developer, Lagos</p></div>
+      <div class="viewsw" role="group" aria-label="View"><button type="button" data-view-set="client" aria-pressed="true" data-i18n="modeClient">Client</button><button type="button" data-view-set="eng" aria-pressed="false" data-i18n="modeEng">Engineering</button></div>
       <div class="home-grid" id="home-grid"></div>
     </div>
   </div>
@@ -75,16 +77,30 @@
     <div class="titlebar"><button class="close" type="button" aria-label="Close" data-label="Done"></button><span class="title" id="t-about">me.txt</span></div>
     <div class="body">
       <p class="greet"><span id="greet">Ẹ n lẹ.</span></p>
-      <p class="muted" data-i18n="langs">I speak Yoruba, English and Mandarin, and I build in all three.</p>
-      <h1 class="intro" id="intro">I'm Olawale, a full-stack developer in Lagos. I build <span class="rot" id="rot">online stores</span> that businesses actually use.</h1>
-      <p class="lede" data-i18n="lede">Online stores, booking and ordering systems, mobile apps and startup MVPs, with payments set up and an admin panel you can run yourself. For businesses in Nigeria, the UK and anywhere else.</p>
+      <p class="role" data-i18n="role">Product engineer · Full-stack developer</p>
+      <h1 class="intro" id="intro"><span data-for="client">I build <span class="rot" id="rot">digital products</span> that actually ship.</span><span data-for="eng">I own software end to end, from database to deployment.</span></h1>
+      <p class="lede" data-for="client" data-i18n="lede">Websites, SaaS platforms, mobile apps and business systems, designed, developed and launched end to end.</p>
+      <p class="lede" data-for="eng" data-i18n="ledeEng">React and Next.js frontends, Node.js and TypeScript APIs, PostgreSQL data models, payments, testing and deployment. I build and run my own products in production.</p>
+      <p class="stackline">React · Next.js · TypeScript · React Native · Node.js · PostgreSQL · AI</p>
       <div class="row">
-        <a class="btn primary" href="https://wa.me/2348109549274" target="_blank" rel="noopener" data-i18n="wa">Message me on WhatsApp</a>
+        <button class="btn primary" type="button" data-open="selected" data-i18n="viewWork">View my work</button>
+        <button class="btn" type="button" data-open="contact" data-i18n="startProject" data-for="client">Start a project</button>
+        <a class="btn" href="https://github.com/dcrsammy" target="_blank" rel="noopener" data-for="eng">GitHub</a>
         <a class="btn" href="https://cal.com/olawale-akomolafe/30min" target="_blank" rel="noopener" data-i18n="book">Book a 30-minute call</a>
-        <button class="btn" type="button" data-open="work" data-i18n="seeWork">See my work</button>
         <button class="btn dark" type="button" data-open="ask">&gt;_ <span data-i18n="askBtn">Ask OlawaleOS</span></button>
       </div>
       <p class="avail"><span class="dot" id="avail-dot2"></span><span id="avail-text">Checking Lagos time</span></p>
+    </div>
+  </section>
+
+  <section class="win" data-id="selected" data-w="680" data-bp="selected-work/ · 5 case studies" role="dialog" aria-labelledby="t-selected">
+    <div class="titlebar"><button class="close" type="button" aria-label="Close" data-label="Done"></button><span class="title" id="t-selected">selected-work/</span></div>
+    <div class="body">
+      <h2 data-i18n="selTitle">Selected work</h2>
+      <p class="muted" style="margin-bottom:1rem" data-for="client">Five products I designed, built and launched end to end. Open one to see the problem, what I built and how it works.</p>
+      <p class="muted" style="margin-bottom:1rem" data-for="eng">Five production systems I designed and built end to end. Each case study ends with engineering notes: architecture, testing and the hard parts.</p>
+      <div class="cases" id="cases-list"></div>
+      <div class="row"><button class="btn" type="button" data-open="work" data-i18n="allWork">View all projects</button></div>
     </div>
   </section>
 
@@ -112,50 +128,104 @@
     </div>
   </section>
 
-  <section class="win" data-id="services" data-w="720" data-bp="services.txt · 3-col grid" role="dialog" aria-labelledby="t-services">
+  <section class="win" data-id="services" data-w="720" data-bp="services.txt · outcomes + process" role="dialog" aria-labelledby="t-services">
     <div class="titlebar"><button class="close" type="button" aria-label="Close" data-label="Done"></button><span class="title" id="t-services">services.txt</span></div>
     <div class="body">
-      <h2>How I can help</h2>
-      <p class="muted" style="margin-bottom:1rem">Whether you run a shop in Lekki, a restaurant in London or a startup anywhere, the work starts with what your customers need to do.</p>
-      <div class="cols">
-        <div><p class="who">For businesses</p><h3>A website that brings you customers</h3><ul><li>Online stores and catalogues</li><li>Booking, ordering and reservations</li><li>Payments with Paystack or Stripe</li><li>New orders sent to WhatsApp</li><li>An admin panel you update yourself</li></ul></div>
-        <div><p class="who">For founders and startups</p><h3>Your product, from idea to launch</h3><ul><li>MVPs for investors and users</li><li>Android and iOS apps</li><li>Vendor and admin dashboards</li><li>AI features on modern models</li><li>Subscriptions and split payments</li></ul></div>
-        <div><p class="who">After launch</p><h3>A developer you can call on</h3><ul><li>Ongoing fixes and features</li><li>Retained work for teams abroad</li><li>Speed and mobile improvements</li><li>Hosting and domain handled</li><li>Taking over an existing site</li></ul></div>
+      <div data-for="client">
+        <h2>What I build</h2>
+        <p class="muted" style="margin-bottom:1rem">For businesses: websites, e-commerce, booking, payments and automation. For startups: MVPs, SaaS platforms, dashboards, APIs and mobile apps.</p>
+        <div class="outcomes">
+          <div><h3>Business websites</h3><p>Turn searches into enquiries: fast, mobile-first, with booking or WhatsApp one tap away.</p></div>
+          <div><h3>E-commerce</h3><p>Sell directly instead of relying on Instagram DMs: catalogue, checkout, stock and order tracking.</p></div>
+          <div><h3>SaaS platforms</h3><p>Recurring revenue from day one: accounts, subscriptions, dashboards and admin tools.</p></div>
+          <div><h3>Booking and ordering</h3><p>Customers book, order and pay without back-and-forth messages, and you get every order instantly.</p></div>
+          <div><h3>Mobile apps</h3><p>Your idea as a real product on iOS and Android, from first version to the app stores.</p></div>
+          <div><h3>AI and automation</h3><p>Take repetitive work off your plate and surface what matters, from AI analysis to lead finding.</p></div>
+        </div>
       </div>
-      <ol class="steps">
-        <li><b>We talk</b>A quick WhatsApp chat or call about your business and customers.</li>
-        <li><b>You see a preview</b>A working preview early, so you react to something real.</li>
-        <li><b>I build it out</b>Payments, admin, content and mobile, with regular check-ins.</li>
-        <li><b>You go live</b>I launch it, show you how to run it, and stay around.</li>
+      <div data-for="eng">
+        <h2>Engineering</h2>
+        <p class="muted" style="margin-bottom:1rem">I take features from schema to production and own them after launch.</p>
+        <ul class="kv">
+          <li><span>Frontend</span><b>React, Next.js, TypeScript, React Native (Expo), accessible responsive UI</b></li>
+          <li><span>Backend and APIs</span><b>Node.js, REST APIs, serverless functions, Cloudflare Workers, webhooks, job queues</b></li>
+          <li><span>Data</span><b>PostgreSQL, Prisma, Supabase, schema design and migrations, row-level security</b></li>
+          <li><span>Payments</span><b>Paystack (split payments, subaccounts, subscriptions), Stripe, idempotent payment flows</b></li>
+          <li><span>Quality</span><b>Automated end-to-end and API tests (Playwright, Vitest), type-checking, code review</b></li>
+          <li><span>Delivery</span><b>GitHub, Netlify, Cloudflare, Railway, observability and logs</b></li>
+          <li><span>AI</span><b>Claude API, vision models, structured outputs, browser automation</b></li>
+        </ul>
+      </div>
+      <h2 style="margin-top:1.4rem">How I work</h2>
+      <ol class="steps six">
+        <li><b>Discover</b>What your customers need to do, and what success looks like.</li>
+        <li><b>Design</b>Screens and flows you react to early, before any big build.</li>
+        <li><b>Build</b>Payments, admin, content and mobile, with regular check-ins.</li>
+        <li><b>Test</b>Real devices and automated checks on the flows that matter.</li>
+        <li><b>Launch</b>I put it live and show you how to run it.</li>
+        <li><b>Support</b>Fixes, improvements and new features as you grow.</li>
       </ol>
     </div>
   </section>
 
-  <section class="win" data-id="story" data-w="520" data-bp="story.md · timeline" role="dialog" aria-labelledby="t-story">
+  <section class="win" data-id="story" data-w="560" data-bp="story.md · tabs" role="dialog" aria-labelledby="t-story">
     <div class="titlebar"><button class="close" type="button" aria-label="Close" data-label="Done"></button><span class="title" id="t-story">story.md</span></div>
-    <div class="body">
-      <h2>About me</h2>
-      <p>Before Lagos, I was based in China, studying and working as a retained developer. Living there, I got used to apps that made everyday life feel effortless: ordering, booking and paying without a second thought. That's the standard I build to.</p>
-      <p>Back in Lagos, I design and build products end to end, and I run my own ventures, so I know what it takes to get people to use something, not just to ship it.</p>
-      <ul class="timeline">
-        <li><small>China</small>Sanming University and Nanjing University of Technology</li>
-        <li><small>China</small>Retained developer for Oriflame Trading Company and Eternal Energy Trading Company</li>
-        <li><small>Lagos</small>Founder, DCR Agency, building for clients in Nigeria, the UK and the US</li>
-        <li><small>Lagos</small>Building CityPulse NG, FitCheck and Nostalgic Ambition Studio</li>
-        <li><small>Author</small><i>Why Would You Respect Me?</i> and <i>Who's Really In Charge</i></li>
-      </ul>
-      <ul class="kv">
-        <li><span>Languages</span><b>English, Yoruba, Mandarin</b></li>
-        <li><span>Builds with</span><b>React, React Native, Expo, Node.js, PostgreSQL, Supabase, Firebase</b></li>
-        <li><span>Ships on</span><b>Railway, Netlify, Cloudinary</b></li>
-        <li><span>Integrations</span><b>Paystack, Stripe, Resend, push, WhatsApp</b></li>
-      </ul>
+    <div class="body" data-tabs>
+      <h2>About</h2>
+      <div class="atabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="t-story">Story</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="t-exp">Experience</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="t-tech">Technology</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="t-ventures">Ventures</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="t-creds">Credentials</button>
+      </div>
+      <div class="tabpanel" id="t-story" role="tabpanel">
+        <p>I studied and worked in China, where I got used to apps that make everyday life effortless: ordering, booking and paying without a second thought. That's the standard I build to.</p>
+        <p>Today I design and build products end to end, and I run my own, so I know what it takes to get people to actually use something, not just to ship it.</p>
+      </div>
+      <div class="tabpanel" id="t-exp" role="tabpanel" hidden>
+        <ul class="timeline">
+          <li><small>China</small>Retained developer for Oriflame Trading Company and Eternal Energy Trading Company</li>
+          <li><small>Now</small>Founder of DCR Agency: websites, stores and platforms for clients in Nigeria, the UK and the US</li>
+          <li><small>Now</small>Customer web app for a US fintech (client project)</li>
+          <li><small>Now</small>Building and running my own products: STAYÉ, LeadForge, Digital School, Style Finder, CityPulse NG</li>
+        </ul>
+      </div>
+      <div class="tabpanel" id="t-tech" role="tabpanel" hidden>
+        <ul class="kv">
+          <li><span>Frontend</span><b>React, Next.js, TypeScript, React Native, Expo</b></li>
+          <li><span>Backend</span><b>Node.js, serverless functions, Cloudflare Workers</b></li>
+          <li><span>Data</span><b>PostgreSQL, Prisma, Supabase, Firebase</b></li>
+          <li><span>Integrations</span><b>Paystack, Stripe, Resend, Cloudinary, WhatsApp, Claude API</b></li>
+          <li><span>Ships on</span><b>Netlify, Cloudflare, Railway</b></li>
+        </ul>
+      </div>
+      <div class="tabpanel" id="t-ventures" role="tabpanel" hidden>
+        <ul class="timeline">
+          <li><small>Platform</small>STAYÉ: luxury apartment bookings</li>
+          <li><small>AI</small>LeadForge: lead finding and outreach for web agencies</li>
+          <li><small>Education</small>Digital School: skills that get people paid by US and UK clients</li>
+          <li><small>AI</small>Style Finder and FitCheck: AI styling</li>
+          <li><small>Consumer</small>CityPulse NG: city discovery and bookings</li>
+          <li><small>Fashion</small>Nostalgic Ambition Studio</li>
+          <li><small>Agency</small>DCR Agency</li>
+        </ul>
+      </div>
+      <div class="tabpanel" id="t-creds" role="tabpanel" hidden>
+        <ul class="kv">
+          <li><span>Education</span><b>Sanming University and Nanjing University of Technology, China</b></li>
+          <li><span>Author</span><b><i>Why Would You Respect Me?</i> and <i>Who's Really In Charge</i></b></li>
+          <li><span>Languages</span><b>English, Yoruba, Mandarin</b></li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section class="win" data-id="orders" data-w="660" data-bp="Orders.app · live state, no backend" role="dialog" aria-labelledby="t-orders">
     <div class="titlebar"><button class="close" type="button" aria-label="Close" data-label="Done"></button><span class="title" id="t-orders">Orders.app</span></div>
     <div class="body">
+      <h2>Don't just take orders. Automate them.</h2>
+      <ol class="pipeline"><li>Customer orders</li><li>Paystack payment</li><li>WhatsApp notification</li><li>Business receives the order</li></ol>
       <p class="muted" style="margin-bottom:1rem" data-i18n="ordersHint">Tap pay on the customer's phone and watch the order land on the owner's WhatsApp. This is how the ordering sites I build work.</p>
       <div class="orders">
         <div class="phone"><div class="screen shop">
@@ -192,6 +262,11 @@
     </div>
   </section>
 
+  <section class="win" data-id="proof" data-w="520" data-bp="proof.txt · testimonials" role="dialog" aria-labelledby="t-proof">
+    <div class="titlebar"><button class="close" type="button" aria-label="Close" data-label="Done"></button><span class="title" id="t-proof">proof.txt</span></div>
+    <div class="body"><h2>What clients say</h2><div id="proof-list"></div></div>
+  </section>
+
   <section class="win" data-id="contact" data-w="430" data-bp="contact.txt" role="dialog" aria-labelledby="t-contact">
     <div class="titlebar"><button class="close" type="button" aria-label="Close" data-label="Done"></button><span class="title" id="t-contact">contact.txt</span></div>
     <div class="body">
@@ -199,6 +274,7 @@
       <p class="muted" style="margin-top:.6rem" data-i18n="contactSub">Send a message with what your business does and what you need. I usually reply the same day, Lagos time.</p>
       <ul class="links">
         <li><a href="https://cal.com/olawale-akomolafe/30min" target="_blank" rel="noopener"><b data-i18n="bookShort">Book a call</b><span data-i18n="bookSub">30 minutes, pick a time</span></a></li>
+        <li data-for="eng"><a href="https://github.com/dcrsammy" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/dcrsammy</span></a></li>
         <li><a href="https://wa.me/2348109549274" target="_blank" rel="noopener"><b>WhatsApp</b><span>+234 810 954 9274</span></a></li>
         <li><a href="mailto:akomssammy@gmail.com"><b>Email</b><span>akomssammy@gmail.com</span></a></li>
         <li><a href="https://instagram.com/olawale_212" target="_blank" rel="noopener"><b>Instagram</b><span>@olawale_212</span></a></li>

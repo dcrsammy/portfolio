@@ -10,7 +10,8 @@ function isMobile(){ return mobileMQ.matches; }
 var SYSTEM=[
   {id:"about",label:"me.txt",glyph:"file",text:"TXT"},
   {id:"ask",label:"ask.sh",glyph:"term",text:">_"},
-  {id:"work",label:"work",glyph:"folder",text:""},
+  {id:"selected",label:"selected-work",glyph:"folder",text:""},
+  {id:"work",label:"all-work",glyph:"folder",text:""},
   {id:"lab",label:"lab",glyph:"folder lab",text:""},
   {id:"orders",label:"Orders.app",glyph:"app",text:"₦"},
   {id:"phone",label:"Phone.3d",glyph:"cube",text:"3D"},
@@ -19,6 +20,10 @@ var SYSTEM=[
   {id:"contact",label:"contact.txt",glyph:"mail",text:"@"}
 ];
 var PROJECTS=[
+  {id:"staye",name:"STAYÉ",kind:"app",sub:"Booking platform, my own product",status:"Live preview",url:"https://staye.netlify.app",host:"staye.netlify.app",shot:"shots/staye.jpg",
+   desc:"Luxury apartment booking for visitors to Lagos: verified apartments, live availability, Paystack payments split between vendors and the platform, vendor memberships, seasonal pricing, Airbnb and Booking.com calendar sync, concierge extras and verified reviews.",stack:"Next.js, TypeScript, Prisma, PostgreSQL (Supabase), Paystack, Resend, Cloudinary"},
+  {id:"leadforge",name:"LeadForge",kind:"app",sub:"AI lead finder, my own product",status:"In development",color:["#2b385f","#0f1529"],mark:"LF",
+   desc:"Finds businesses with weak websites or none, reads their sites in a real browser, collects every contact route, scores the opportunity and drafts the WhatsApp and email outreach, with a pipeline from new to won.",stack:"TypeScript, Cloudflare Workers, PostgreSQL (Supabase), Claude API"},
   {id:"digitalschool",name:"Digital School",kind:"app",sub:"Learning platform, my own product",status:"Live in beta",url:"https://japasch.netlify.app",host:"japasch.netlify.app",shot:"shots/digitalschool.jpg",
    desc:"A subscription school teaching digital skills that get people paid by US and UK clients. Learners take courses, submit practical tasks that get graded, and earn certificates employers can verify. It comes with a course builder, grading queue, learner management and analytics.",stack:"Next.js, PostgreSQL (Supabase), Prisma, Paystack, Netlify"},
   {id:"foodtalk",name:"FoodTalk",kind:"app",sub:"Food discovery app, my own product",status:"In development",color:["#ff6b3d","#b3261e"],mark:"Ft",
@@ -68,15 +73,56 @@ var LAB=[
    desc:"A community app for drivers on the road: a nearby room for alerts like accidents or full parking, and a road-buddy room that pairs drivers heading the same way for voice chat.",stack:"Mobile, location-based rooms"}
 ];
 var ALL=PROJECTS.concat(LAB);
-var FEATURED=["digitalschool","mayree","afrosteeze","citypulse","foodtalk","altamar","primeautos","stylefinder"];
+/* ================= case studies (Selected work) ================= */
+// The five flagship projects, told as case studies. Facts only: nothing here is invented.
+var CASES=[
+  {id:"staye",n:"01",name:"STAYÉ",tag:"Luxury apartment booking platform",shot:"shots/staye.jpg",url:"https://staye.netlify.app",
+   problem:"Visitors flying into Lagos struggle to find short-let apartments they can trust, and apartment owners have no channel that proves their quality.",
+   built:"A booking platform for verified luxury apartments: an own-brand collection plus outside vendors who pay a monthly membership and only go live after an in-person inspection.",
+   features:["Live availability with 30-minute holds, so two guests can never book the same night","Paystack payments, split automatically between vendor and platform, with commission","Vendor memberships billed monthly; listings hide automatically if a payment lapses","Seasonal pricing (e.g. December rates) and Airbnb / Booking.com calendar sync","Concierge extras and packages: airport pickup, driver, chef, stocked fridge","Verified reviews, guest arrival guide, admin and vendor dashboards"],
+   stack:["Next.js","TypeScript","Prisma","PostgreSQL (Supabase)","Paystack (subaccounts, plans, webhooks)","Resend","Cloudinary"],
+   arch:["Guest browser","Next.js app (server-rendered)","PostgreSQL","Paystack: payments, splits, subscriptions","Signed webhooks confirm bookings"],
+   eng:["71 automated end-to-end checks across guests, vendors and seasonal pricing/calendar sync","Database advisory locks prevent double booking under concurrency","Webhook signatures verified (HMAC) and payment amounts checked before confirming","Idempotent confirmation: repeat webhooks never double-charge or double-book","Schema changes shipped as tested SQL update files"]},
+  {id:"leadforge",n:"02",name:"LeadForge",tag:"AI lead finder for web agencies",color:["#2b385f","#0f1529"],mark:"LF",
+   problem:"Finding businesses that need a better website, and writing a pitch that isn't generic, takes hours of manual checking per lead.",
+   built:"A platform that finds businesses, reads their websites the way a customer would, scores the opportunity, collects every contact route and drafts the outreach.",
+   features:["Finds leads with Google Places search or a spreadsheet; businesses with no website rank first","Reads the homepage plus contact, about and services pages, in a real browser when the site is built with JavaScript","Collects emails, phones, WhatsApp, social profiles, address and opening hours","Website and opportunity scores, recommended offer and sales angle","Ready-to-send WhatsApp sequence and email that only state what it is sure of","Pipeline from new to won, with notes and a log of messages sent"],
+   stack:["TypeScript","Node.js","Cloudflare Workers + Browser Rendering","PostgreSQL (Supabase via Hyperdrive)","Claude API","Apify (fallback)"],
+   arch:["Discovery: Places API / CSV","Queue in PostgreSQL","Worker every minute","Browser rendering, then Apify fallback","Scores, contacts and drafts in the dashboard"],
+   eng:["49 automated tests, including database-backed API tests","Job queue with SELECT … FOR UPDATE SKIP LOCKED, retries with back-off","SSRF protection on every request, including browser sub-requests","De-duplication by source ID and website domain on every import","Findings carry a confidence level so outreach never over-claims"]},
+  {id:"digitalschool",n:"03",name:"Digital School",tag:"Subscription learning platform",shot:"shots/digitalschool.jpg",url:"https://japasch.netlify.app",
+   problem:"People want skills that US and UK companies pay for, but most courses stop at videos, with no practice, feedback or proof employers trust.",
+   built:"A subscription school where learners take courses, submit practical tasks that get graded, and earn certificates that anyone can verify.",
+   features:["Paid memberships with Paystack","Course builder for lessons and practical tasks","Grading queue with feedback to learners","Certificates with a public verification page","Learner management and analytics"],
+   stack:["Next.js","PostgreSQL (Supabase)","Prisma","Paystack","Netlify"],
+   arch:["Learner","Next.js app","PostgreSQL","Paystack subscriptions","Certificate verification page"],
+   eng:["Role-based access for learners, graders and admins","Relational data model for courses, tasks, submissions and certificates","Public certificate verification by ID"]},
+  {id:"stylefinder",n:"04",name:"Style Finder",tag:"AI personal stylist",shot:"shots/stylefinder.jpg",url:"https://stylefinde.netlify.app",
+   problem:"Most people don't know their colouring or body shape, so style advice they read online rarely fits them.",
+   built:"An AI stylist: a selfie gives skin tone, undertone, hair and contrast, a full-length photo gives body shape, and the app turns that into a colour palette and outfit guidance.",
+   features:["Selfie analysis into one of 12 colour seasons with a curated palette","Body shape and proportions from a full-length photo","Colour drape on your own selfie to confirm the palette","Style cards for men's and women's looks, including native wear","Photos are analysed and deleted, never stored"],
+   stack:["JavaScript","Claude vision","Netlify Functions"],
+   arch:["Browser (photos resized locally)","Serverless function","Claude vision model","Structured result: season, palette, body shape"],
+   eng:["Server-side API key: the browser never sees model credentials","Strict structured output from the model, validated before display","Privacy by design: no image storage"]},
+  {id:"nostalgic",n:"05",name:"Nostalgic Ambition",tag:"Drop-based fashion e-commerce",shot:"shots/nostalgic.jpg",url:"https://nostalgicambition.com",
+   problem:"A streetwear label selling in limited drops needs scarcity and hype, without losing orders to DMs and screenshots.",
+   built:"The label's own store, built around password-gated drops, with checkout, order tracking and an admin the team runs themselves.",
+   features:["Password-gated drops and member sign-in","Polaroid-style product grid","Paystack checkout and WhatsApp ordering","Order and member emails","Admin for products, stock and orders, plus order tracking"],
+   stack:["JavaScript","Supabase","Paystack","Resend","Cloudinary","Netlify Functions"],
+   arch:["Shopper","Static storefront","Supabase","Paystack checkout","Serverless email function (Resend)"],
+   eng:["Email sending kept server-side so API keys never reach the browser","Deployed from GitHub with automatic builds","Mobile-first layout tested on real phone sizes"]}
+];
+// Real client words only. Add entries like {quote:"…", name:"…", role:"…, Company"} and proof.txt appears on the desktop.
+var TESTIMONIALS=[];
+var FEATURED=["staye","leadforge","digitalschool","stylefinder","nostalgic","citypulse","mayree","afrosteeze"];
 function proj(id){ for(var i=0;i<ALL.length;i++) if(ALL[i].id===id) return ALL[i]; }
 function sys(id){ for(var i=0;i<SYSTEM.length;i++) if(SYSTEM[i].id===id) return SYSTEM[i]; }
 
 /* ================= i18n ================= */
 var I18N={
- en:{file:"File",view:"View",lang:"Language",openWork:"Open work folder",wa:"Message me on WhatsApp",email:"Email me",book:"Book a 30-minute call",bookShort:"Book a call",bookSub:"30 minutes, pick a time",arrange:"Arrange windows",closeall:"Close all windows",restore:"Restore windows",blueprint:"Blueprint mode",
-     caption:"full-stack developer, Lagos",hint:"click an icon to open it",homeSub:"Akomolafe Olawale · full-stack developer, Lagos",langs:"I speak Yoruba, English and Mandarin, and I build in all three.",
-     lede:"Online stores, booking and ordering systems, mobile apps and startup MVPs, with payments set up and an admin panel you can run yourself. For businesses in Nigeria, the UK and anywhere else.",
+ en:{file:"File",view:"View",lang:"Language",openWork:"Open work folder",wa:"Message me on WhatsApp",email:"Email me",book:"Book a 30-minute call",bookShort:"Book a call",bookSub:"30 minutes, pick a time",ledeEng:"React and Next.js frontends, Node.js and TypeScript APIs, PostgreSQL data models, payments, testing and deployment. I build and run my own products in production.",role:"Product engineer · Full-stack developer",viewWork:"View my work",startProject:"Start a project",modeClient:"Client",modeEng:"Engineering",selTitle:"Selected work",allWork:"View all projects",arrange:"Arrange windows",closeall:"Close all windows",restore:"Restore windows",blueprint:"Blueprint mode",
+     caption:"product engineer · full-stack developer",hint:"click an icon to open it",homeSub:"Akomolafe Olawale · product engineer",langs:"I speak Yoruba, English and Mandarin, and I build in all three.",
+     lede:"Websites, SaaS platforms, mobile apps and business systems, designed, developed and launched end to end.",
      seeWork:"See my work",workTitle:"Things I've built",fAll:"All",fStore:"Online stores",fApp:"Apps and platforms",fSite:"Business websites",fProgress:"In progress",labTitle:"In the lab",labSub:"Ideas I'm exploring next. Not built yet, but open to the right partner.",
      ordersHint:"Tap pay on the customer's phone and watch the order land on the owner's WhatsApp. This is how the ordering sites I build work.",
      spin:"Drag to spin. Tap the phone to switch project.",contactBig:"Tell me what you're building.",contactSub:"Send a message with what your business does and what you need. I usually reply the same day, Lagos time.",
@@ -84,26 +130,26 @@ var I18N={
      sky:{night:"night in Lagos",dawn:"dawn in Lagos",morning:"morning in Lagos",day:"midday in Lagos",golden:"golden hour in Lagos",dusk:"dusk in Lagos"},
      around:"I'm around now. It's {t} in Lagos, so expect a quick reply.",away:"It's {t} in Lagos. Message me and I'll reply first thing in the morning.",
      intro:null},
- yo:{file:"Fáìlì",view:"Wíwò",lang:"Èdè",openWork:"Ṣí àpò iṣẹ́",wa:"Kọ̀wé sí mi lórí WhatsApp",email:"Fi ímeèlì ránṣẹ́",book:"Ṣètò ìpè ìṣẹ́jú 30",bookShort:"Ṣètò ìpè",bookSub:"Ìṣẹ́jú 30, yan àkókò",arrange:"Tò àwọn fèrèsé",closeall:"Pa gbogbo fèrèsé",restore:"Dá àwọn fèrèsé padà",blueprint:"Àwòrán ìkọ́lé",
-     caption:"olùgbéjáde sọ́fítíwià, Èkó",hint:"tẹ àmì kan láti ṣí i",homeSub:"Akomolafe Olawale · olùgbéjáde sọ́fítíwià, Èkó",langs:"Mo ń sọ Yorùbá, Gẹ̀ẹ́sì àti Ṣáínà, mo sì ń kọ́ ètò ní àwọn èdè mẹ́tẹ̀ẹ̀ta.",
-     lede:"Ilé ìtajà orí ayélujára, ètò ìforúkọsílẹ̀ àti ìbéèrè ọjà, áàpù fóònù àti ọjà àkọ́kọ́ fún àwọn ilé-iṣẹ́ tuntun, pẹ̀lú ìsanwó àti ojú-ìṣàkóso tí o lè lò fúnra rẹ. Fún àwọn oníṣòwò ní Nàìjíríà, UK àti níbikíbi.",
+ yo:{file:"Fáìlì",view:"Wíwò",lang:"Èdè",openWork:"Ṣí àpò iṣẹ́",wa:"Kọ̀wé sí mi lórí WhatsApp",email:"Fi ímeèlì ránṣẹ́",book:"Ṣètò ìpè ìṣẹ́jú 30",bookShort:"Ṣètò ìpè",bookSub:"Ìṣẹ́jú 30, yan àkókò",ledeEng:"Ojú-ìwé React àti Next.js, API Node.js àti TypeScript, ìpamọ́ dátà PostgreSQL, ìsanwó, ìdánwò àti ìfilọ́lẹ̀. Mo ń kọ́, mo sì ń ṣiṣẹ́ àwọn ọjà tèmi.",role:"Onímọ̀-ẹ̀rọ ọjà · Olùgbéjáde full-stack",viewWork:"Wo iṣẹ́ mi",startProject:"Bẹ̀rẹ̀ iṣẹ́ kan",modeClient:"Oníbàárà",modeEng:"Onímọ̀-ẹ̀rọ",selTitle:"Àwọn iṣẹ́ tí a yàn",allWork:"Wo gbogbo iṣẹ́",arrange:"Tò àwọn fèrèsé",closeall:"Pa gbogbo fèrèsé",restore:"Dá àwọn fèrèsé padà",blueprint:"Àwòrán ìkọ́lé",
+     caption:"onímọ̀-ẹ̀rọ ọjà · olùgbéjáde sọ́fítíwià",hint:"tẹ àmì kan láti ṣí i",homeSub:"Akomolafe Olawale · onímọ̀-ẹ̀rọ ọjà",langs:"Mo ń sọ Yorùbá, Gẹ̀ẹ́sì àti Ṣáínà, mo sì ń kọ́ ètò ní àwọn èdè mẹ́tẹ̀ẹ̀ta.",
+     lede:"Ojú-òpó wẹ́ẹ̀bù, pẹpẹ SaaS, áàpù fóònù àti ètò fún iṣẹ́ òwò, tí mo ṣe láti ìbẹ̀rẹ̀ dé òpin: àpẹrẹ, kíkọ́ àti ìfilọ́lẹ̀.",
      seeWork:"Wo iṣẹ́ mi",workTitle:"Àwọn ohun tí mo ti kọ́",fAll:"Gbogbo",fStore:"Ilé ìtajà",fApp:"Áàpù",fSite:"Ojú òpó oníṣòwò",fProgress:"Èyí tó ń lọ lọ́wọ́",labTitle:"Nínú yàrá àdánwò",labSub:"Àwọn èrò tí mo ń ronú lé lórí. A kò tíì kọ́ wọn.",
      ordersHint:"Tẹ “Pay” lórí fóònù oníbàárà, kí o sì wo bí àṣẹ ṣe ń dé WhatsApp olówó. Báyìí ni àwọn ojú òpó tí mo ń kọ́ ṣe ń ṣiṣẹ́.",
      spin:"Fà á láti yí i. Tẹ fóònù láti yí iṣẹ́ padà.",contactBig:"Sọ ohun tí o fẹ́ kọ́ fún mi.",contactSub:"Kọ̀wé sí mi nípa iṣẹ́ rẹ àti ohun tí o nílò. Mo sábà máa ń fèsì ní ọjọ́ kan náà.",
      start:"bẹ̀rẹ̀",madeIn:"a fi ọwọ́ kọ́ ọ ní Èkó",done:"Ó tán",visit:"Ṣèbẹ̀wò",next:"Iṣẹ́ tó kàn",requestDemo:"Béèrè fún àpẹẹrẹ",buildTogether:"Jẹ́ ká jọ kọ́ ọ",reboot:"Tún OlawaleOS bẹ̀rẹ̀",askBtn:"Bi OlawaleOS léèrè",
      sky:{night:"alẹ́ ní Èkó",dawn:"àfẹ̀mọ́jú ní Èkó",morning:"òwúrọ̀ ní Èkó",day:"ọ̀sán ní Èkó",golden:"ìrọ̀lẹ́ ní Èkó",dusk:"àṣálẹ́ ní Èkó"},
      around:"Mo wà níbí báyìí. Agogo {t} ni ní Èkó, màá fèsì kíákíá.",away:"Agogo {t} ni ní Èkó. Kọ̀wé sí mi, màá fèsì ní òwúrọ̀.",
-     intro:"Èmi ni Ọláwálé, olùgbéjáde sọ́fítíwià ní Èkó. Mo ń kọ́ ojú òpó wẹ́ẹ̀bù àti áàpù tí àwọn oníṣòwò ń lò lóòótọ́."},
- zh:{file:"文件",view:"显示",lang:"语言",openWork:"打开作品文件夹",wa:"WhatsApp 联系我",email:"发邮件",book:"预约30分钟通话",bookShort:"预约通话",bookSub:"30分钟，自选时间",arrange:"排列窗口",closeall:"关闭所有窗口",restore:"恢复窗口",blueprint:"蓝图模式",
-     caption:"全栈开发者，拉各斯",hint:"点击图标打开",homeSub:"Akomolafe Olawale · 全栈开发者，拉各斯",langs:"我会说约鲁巴语、英语和中文，也能用这三种语言做开发。",
-     lede:"网店、预订与点单系统、手机应用和创业产品原型，配好支付功能和可自行管理的后台。服务尼日利亚、英国和世界各地的企业。",
+     intro:"Èmi ni Ọláwálé. Mo ń kọ́ àwọn ọjà dìjítà tí ń ṣiṣẹ́ lóòótọ́: ojú-òpó wẹ́ẹ̀bù, pẹpẹ SaaS, áàpù àti ètò fún iṣẹ́ òwò."},
+ zh:{file:"文件",view:"显示",lang:"语言",openWork:"打开作品文件夹",wa:"WhatsApp 联系我",email:"发邮件",book:"预约30分钟通话",bookShort:"预约通话",bookSub:"30分钟，自选时间",ledeEng:"React 与 Next.js 前端、Node.js 与 TypeScript 接口、PostgreSQL 数据模型、支付、测试与部署。我自己的产品也在生产环境中运行。",role:"产品工程师 · 全栈开发者",viewWork:"查看作品",startProject:"开始一个项目",modeClient:"客户视图",modeEng:"工程视图",selTitle:"精选作品",allWork:"查看全部项目",arrange:"排列窗口",closeall:"关闭所有窗口",restore:"恢复窗口",blueprint:"蓝图模式",
+     caption:"产品工程师 · 全栈开发者",hint:"点击图标打开",homeSub:"Akomolafe Olawale · 产品工程师",langs:"我会说约鲁巴语、英语和中文，也能用这三种语言做开发。",
+     lede:"网站、SaaS 平台、手机应用和业务系统——从设计、开发到上线，一手包办。",
      seeWork:"查看作品",workTitle:"我做过的项目",fAll:"全部",fStore:"网店",fApp:"应用与平台",fSite:"企业网站",fProgress:"进行中",labTitle:"实验室",labSub:"正在构思的下一批想法，尚未开发，欢迎合作。",
      ordersHint:"在顾客手机上点“支付”，看订单如何实时出现在店主的 WhatsApp 上。我做的点单网站就是这样运作的。",
      spin:"拖动旋转，点击手机切换项目。",contactBig:"告诉我你想做什么。",contactSub:"发消息告诉我你的业务和需求。我通常当天回复（拉各斯时间）。",
      start:"开始",madeIn:"拉各斯手工打造",done:"完成",visit:"访问网站",next:"下一个项目",requestDemo:"申请演示",buildTogether:"一起来做",reboot:"重启 OlawaleOS",askBtn:"问问 OlawaleOS",
      sky:{night:"拉各斯 · 夜晚",dawn:"拉各斯 · 黎明",morning:"拉各斯 · 早晨",day:"拉各斯 · 中午",golden:"拉各斯 · 黄昏",dusk:"拉各斯 · 傍晚"},
      around:"我现在在线。拉各斯时间 {t}，很快回复你。",away:"拉各斯现在是 {t}。给我留言，明早第一时间回复。",
-     intro:"我是 Olawale，拉各斯的全栈开发者。我打造企业真正会用的网站和应用。"}
+     intro:"我是 Olawale，产品工程师。我打造真正上线、真正被使用的数字产品：网站、SaaS 平台、应用和业务系统。"}
 };
 var lang="en";
 try{ var saved=localStorage.getItem("os-lang"); if(saved&&I18N[saved]) lang=saved; }catch(e){}
@@ -141,6 +187,7 @@ function iconEl(item,isProj){
   b.innerHTML=glyphHTML(item,isProj)+'<span class="label">'+(isProj?item.name:item.label)+'</span>';
   return b;
 }
+if(TESTIMONIALS.length) SYSTEM.splice(SYSTEM.length-1,0,{id:"proof",label:"proof.txt",glyph:"file",text:"★"});
 SYSTEM.forEach(function(s){ $("#icons-left").appendChild(iconEl(s)); });
 FEATURED.forEach(function(id){ $("#icons-right").appendChild(iconEl(proj(id),true)); });
 PROJECTS.forEach(function(p){ $("#work-grid").appendChild(iconEl(p,true)); });
@@ -174,6 +221,40 @@ ALL.forEach(function(p){
   pw.appendChild(s);
 });
 
+/* ================= Selected work + case study windows ================= */
+(function(){
+  var list=$("#cases-list");
+  function pic(c,alt){ return c.shot?'<img src="'+c.shot+'" alt="'+alt+'" loading="lazy">':'<span class="mk" style="background:linear-gradient(160deg,'+c.color[0]+','+c.color[1]+')">'+c.mark+'</span>'; }
+  CASES.forEach(function(c,i){
+    if(list){
+      var b=document.createElement("button"); b.type="button"; b.className="case-card"; b.setAttribute("data-open","cs-"+c.id);
+      b.innerHTML='<span class="n">'+c.n+'</span>'+pic(c,"")+'<span class="ct"><b>'+c.name+'</b><small>'+c.tag+'</small></span><span class="go">Read the case study</span>';
+      list.appendChild(b);
+    }
+    var nxt=CASES[(i+1)%CASES.length], s=document.createElement("section");
+    var ul=function(a){ return '<ul class="ticks">'+a.map(function(x){ return '<li>'+x+'</li>'; }).join("")+'</ul>'; };
+    s.className="win case"; s.setAttribute("data-id","cs-"+c.id); s.setAttribute("data-w","720");
+    s.setAttribute("data-bp","case-studies/"+c.id+".md · case study"); s.setAttribute("role","dialog"); s.setAttribute("aria-labelledby","t-cs-"+c.id);
+    s.innerHTML='<div class="titlebar"><button class="close" type="button" aria-label="Close" data-label="Done"></button><span class="title" id="t-cs-'+c.id+'">case-studies/'+c.id+'.md</span></div>'+
+      '<div class="body"><div class="case-head"><div><p class="eyebrow">Case study '+c.n+'</p><h2>'+c.name+'</h2><p class="muted">'+c.tag+'</p></div>'+pic(c,c.name+" on a phone")+'</div>'+
+      '<div class="case-grid"><div><h3>The problem</h3><p>'+c.problem+'</p></div><div><h3>What I built</h3><p>'+c.built+'</p></div></div>'+
+      '<h3>Key features</h3>'+ul(c.features)+
+      '<h3>Tech stack</h3><p class="chips">'+c.stack.map(function(x){ return '<span>'+x+'</span>'; }).join("")+'</p>'+
+      '<h3>How it fits together</h3><ol class="arch">'+c.arch.map(function(x){ return '<li>'+x+'</li>'; }).join("")+'</ol>'+
+      '<div data-for="eng"><h3>Engineering notes</h3>'+ul(c.eng)+'</div>'+
+      '<div class="row">'+(c.url?'<a class="btn primary" href="'+c.url+'" target="_blank" rel="noopener">Visit the live site</a>':'<button class="btn primary" type="button" data-open="contact">Ask for a walkthrough</button>')+
+      '<button class="btn" type="button" data-open="cs-'+nxt.id+'">Next case study</button></div></div>';
+    $("#project-wins").appendChild(s);
+  });
+  var pr=$("#proof-list");
+  if(pr) TESTIMONIALS.forEach(function(t){
+    var f=document.createElement("figure"); f.className="quote";
+    var q=document.createElement("blockquote"); q.textContent="\u201c"+t.quote+"\u201d";
+    var cap=document.createElement("figcaption"); cap.textContent=t.name+(t.role?", "+t.role:"");
+    f.appendChild(q); f.appendChild(cap); pr.appendChild(f);
+  });
+})();
+
 /* ================= window manager ================= */
 var desktop=$("#desktop"), z=10, cascade=0, positions={};
 function win(id){ return $('.win[data-id="'+id+'"]'); }
@@ -191,6 +272,7 @@ function place(el,id){
   }
   p.x=Math.max(-w+90,Math.min(p.x,vw()-90)); p.y=Math.max(barH()+4,Math.min(p.y,vh()-taskH()-50));
   el.style.left=p.x+"px"; el.style.top=p.y+"px"; positions[id]=p;
+  el.style.maxHeight=Math.max(220, vh()-taskH()-p.y-10)+"px"; // always end above the taskbar; the body scrolls
 }
 function front(el){
   z+=1; el.style.zIndex=z;
@@ -309,7 +391,7 @@ function cycleGreet(){
   $("#home-greet").textContent=greetings[gi];
 }
 if(!reduce) setInterval(cycleGreet,2600);
-var things=["online stores","booking systems","mobile apps","AI tools","dashboards","ordering sites"], ti=0, glyphs="abcdefghijklmnopqrstuvwxyz#%&*+=<>/";
+var things=["digital products","SaaS platforms","booking systems","mobile apps","AI tools","online stores"], ti=0, glyphs="abcdefghijklmnopqrstuvwxyz#%&*+=<>/";
 function decode(target){
   var rot=$("#rot"); if(!rot) return; if(reduce){ rot.textContent=target; return; }
   var len=Math.max(rot.textContent.length,target.length), f=0, total=18;
@@ -542,7 +624,7 @@ function localCommand(q){
   if(c==="help"){ line("commands: ls · open <project> · whoami · contact · clear · lang yo|en|zh · or just ask a question","sys"); return true; }
   if(c==="clear"){ out.innerHTML=""; return true; }
   if(c==="ls"||c==="ls work"){ line(PROJECTS.map(function(p){ return p.id; }).join("   "),"a"); return true; }
-  if(c==="whoami"){ line("Akomolafe Olawale · full-stack developer · Lagos · English, Yorùbá, 中文","a"); openWin("about"); return true; }
+  if(c==="whoami"){ line("Akomolafe Olawale · product engineer · full-stack developer · English, Yorùbá, 中文","a"); openWin("about"); return true; }
   if(c==="contact"){ cta(); return true; }
   if(parts[0]==="lang"&&I18N[parts[1]]){ lang=parts[1]; try{localStorage.setItem("os-lang",lang);}catch(e){} applyLang(); line("language: "+parts[1],"sys"); return true; }
   if(parts[0]==="open"&&parts[1]){ var target=parts.slice(1).join(" "), hit=PROJECTS.filter(function(p){ return p.id.indexOf(target)===0||p.name.toLowerCase().indexOf(target)===0; })[0];
@@ -569,7 +651,8 @@ function offline(q){
   if(has(/store|shop|ecommerce|e-commerce|sell|fashion|cloth|bag|product/)) return {reply:"Online stores are his speciality: product pages, Paystack or Stripe checkout, and an admin panel you run yourself. Look at Mayree, a luxury handbag store, and AFRO STEEZE, a 20+ page fashion store.",open:["p-mayree","p-afrosteeze"],cta:false};
   if(has(/uk|london|england|britain|stripe|usa|america/)) return {reply:"He works with UK and US clients remotely and overlaps fully with UK hours from Lagos. Payments run on Stripe, and OMAQ Foods is a UK client site.",open:["p-omaq"],cta:false};
   if(has(/how long|time|fast|deadline|when/)) return {reply:"It depends on scope, but you see a working preview early rather than waiting for the end. Share what you need and he'll give you a timeline with the quote.",open:["services"],cta:true};
-  if(has(/who|about|background|experience/)) return {reply:"Olawale is a full-stack developer in Lagos who studied in China and worked as a retained developer there. He builds stores, booking systems, apps and AI tools, and runs his own ventures.",open:["story"],cta:false};
+  if(has(/built|portfolio|projects|case stud/)) return {reply:"Start with the five case studies in selected-work: STAYÉ, LeadForge, Digital School, Style Finder and Nostalgic Ambition. Each shows the problem, what he built and how it works.",open:["selected"]};
+  if(has(/who|about|background|experience/)) return {reply:"Olawale is a product engineer and full-stack developer. He designs and builds websites, SaaS platforms, mobile apps and business systems end to end, and runs products of his own, like STAYÉ and LeadForge. He studied and worked in China before founding DCR Agency.",open:["story"],cta:false};
   if(has(/work|built|portfolio|project|example/)) return {reply:"Here's his work folder: online stores, apps and business websites for clients in Nigeria, the UK and beyond.",open:["work"],cta:false};
   if(has(/hire|contact|whatsapp|email|talk|start|call|meet|book a/)) return {reply:"The fastest way is WhatsApp. Tell him what your business does and what you need. If you'd rather talk it through, book a 30-minute call at a time that suits you.",open:["contact"],cta:true};
   return {reply:"I can tell you what Olawale builds, show you examples, or help you start a project. Try asking about online stores, apps, restaurants, booking sites or pricing.",open:[],cta:false};
@@ -734,6 +817,25 @@ function boot(force){
 }
 
 /* ================= boot ================= */
+/* ================= tabs (About) ================= */
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-tab]"); if(!t) return;
+  var box=t.closest("[data-tabs]"); if(!box) return;
+  $$("[role=tab]",box).forEach(function(b){ b.setAttribute("aria-selected",String(b===t)); });
+  $$(".tabpanel",box).forEach(function(p){ p.hidden=(p.id!==t.getAttribute("data-tab")); });
+});
+
+/* ================= client / engineering view ================= */
+// Client view sells outcomes; Engineering view shows architecture, testing and GitHub. ?mode=eng links straight to it.
+function setView(m){
+  m=(m==="eng"?"eng":"client"); document.body.setAttribute("data-view",m);
+  try{ localStorage.setItem("os_view",m); }catch(e){}
+  $$("[data-view-set]").forEach(function(b){ b.setAttribute("aria-pressed",String(b.getAttribute("data-view-set")===m)); });
+}
+document.addEventListener("click",function(e){ var b=e.target.closest("[data-view-set]"); if(b){ e.preventDefault(); setView(b.getAttribute("data-view-set")); } });
+(function(){ var q=new URLSearchParams(location.search).get("mode"), saved=null; try{ saved=localStorage.getItem("os_view"); }catch(e){}
+  setView(q==="eng"||q==="engineering"?"eng":q==="client"?"client":(saved||"client")); })();
+
 function openDefaults(){
   if(isMobile()) return;
   openWin("phone"); openWin("about");

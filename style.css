@@ -327,3 +327,59 @@ body.bp .wall{background-image:linear-gradient(rgba(95,170,255,.18) 1px,transpar
 .trk-log small{display:block;color:var(--mute);font-size:.7rem}
 .btn.sm{padding:.4rem .8rem;font-size:.8rem}
 @media (prefers-reduced-motion:reduce){.trk-bar i{transition:none}.trk-card.flash{animation:none}}
+
+/* ================= 2026 update: positioning, case studies, views ================= */
+/* Client / Engineering view: each element shows in one view only */
+body[data-view="eng"] [data-for="client"],body:not([data-view="eng"]) [data-for="eng"]{display:none!important}
+.viewsw{display:inline-flex;border:1px solid var(--indigo-3);border-radius:999px;padding:2px;gap:2px}
+.viewsw button{font:600 .72rem var(--sans);color:var(--mist);background:none;border:0;border-radius:999px;padding:.2rem .6rem;cursor:pointer}
+.viewsw button[aria-pressed="true"]{background:var(--danfo);color:var(--danfo-ink)}
+.home .viewsw{margin-top:.8rem;border-color:rgba(255,255,255,.25)}
+/* hero */
+.role{font:600 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:.3rem 0 .5rem}
+.stackline{font:500 .82rem var(--mono);color:var(--mute);margin:.6rem 0 0}
+/* selected work */
+.cases{display:grid;gap:.7rem}
+.case-card{display:grid;grid-template-columns:2.2rem 3.4rem minmax(0,1fr) auto;align-items:center;gap:.8rem;text-align:left;width:100%;padding:.6rem .8rem;border:1px solid #cdd3e1;border-radius:14px;background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.case-card:hover,.case-card:focus-visible{border-color:var(--danfo);box-shadow:0 6px 20px rgba(15,21,41,.08)}
+.case-card .n{font:600 .9rem var(--mono);color:var(--mute)}
+.case-card img,.case-card .mk{width:3.4rem;height:4.4rem;object-fit:cover;object-position:top;border-radius:8px;background:var(--paper-2)}
+.mk{display:grid;place-items:center;color:#fff;font:400 1.2rem var(--serif)}
+.case-card .ct b{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.case-card .ct small{color:var(--mute);font-size:.82rem}
+.case-card .go{font-size:.78rem;font-weight:600;color:var(--mute);white-space:nowrap}
+/* case study window */
+.case-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.case-head img,.case-head .mk{width:7rem;border-radius:12px;box-shadow:0 10px 26px rgba(15,21,41,.18);flex:none}
+.case-head .mk{height:9rem;font-size:2rem}
+.eyebrow{font:600 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.case-grid>div{background:var(--paper);border-radius:12px;padding:.8rem 1rem}
+.win.case h3{margin:1rem 0 .4rem}
+.ticks{list-style:none;padding:0;display:grid;gap:.35rem;font-size:.9rem}
+.ticks li{padding-left:1.3rem;position:relative}.ticks li::before{content:"";position:absolute;left:0;top:.55em;width:.55rem;height:.55rem;border-radius:2px;background:var(--danfo)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chips span{font:500 .78rem var(--mono);background:var(--paper-2);border-radius:999px;padding:.2rem .6rem}
+.arch,.pipeline{list-style:none;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.82rem}
+.arch li,.pipeline li{background:var(--indigo);color:var(--paper);border-radius:8px;padding:.35rem .6rem}
+.arch li:not(:last-child)::after,.pipeline li:not(:last-child)::after{content:"→";margin-left:.6rem;color:var(--danfo)}
+.pipeline{margin:.2rem 0 .8rem}.pipeline li{background:var(--danfo);color:var(--danfo-ink);font-weight:600}
+/* what I build */
+.outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.outcomes>div{border:1px solid #cdd3e1;border-radius:12px;padding:.8rem}
+.outcomes h3{margin:0 0 .3rem;font-size:1.05rem}.outcomes p{font-size:.86rem;color:var(--mute);margin:0}
+.steps.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+/* about tabs */
+.atabs{display:flex;flex-wrap:wrap;gap:.3rem;margin:.2rem 0 1rem}
+.atabs button{font:600 .8rem var(--sans);border:1px solid #cdd3e1;background:none;border-radius:999px;padding:.3rem .75rem;cursor:pointer;color:var(--ink)}
+.atabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+/* proof */
+.quote{margin:0 0 1rem;padding:1rem;background:var(--paper);border-radius:12px}
+.quote blockquote{margin:0 0 .5rem;font-family:var(--serif);font-size:1.05rem}.quote figcaption{font-size:.82rem;color:var(--mute)}
+@media (max-width:860px){
+  .menubar .viewsw{display:none}
+  .case-grid,.outcomes{grid-template-columns:1fr}
+  .steps.six{grid-template-columns:1fr 1fr}
+  .case-card{grid-template-columns:2rem 3rem minmax(0,1fr)}.case-card .go{display:none}
+  .case-head img,.case-head .mk{width:5rem}.case-head .mk{height:6.5rem}
+}
