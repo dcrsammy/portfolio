@@ -1,6 +1,6 @@
 // Private project tracker for OlawaleOS.
 // Data lives in a private GitHub repo (tracker.json). Only the owner, with the password, can read or change it.
-// Netlify env vars (never in code): TRACKER_PASSWORD, TRACKER_GITHUB_TOKEN (fine-grained, Contents read/write on the tracker repo).
+// Secrets (Cloudflare Worker Variables and Secrets, never in code): TRACKER_PASSWORD, TRACKER_GITHUB_TOKEN (fine-grained, Contents read/write on the tracker repo).
 const crypto = require("crypto");
 const REPO = process.env.TRACKER_REPO || "dcrsammy/project-tracker";
 const FILE = "tracker.json";
@@ -125,7 +125,7 @@ exports.handler = async (event) => {
     const msg = String(e && e.message);
     console.error("tracker", msg);
     if (/github_read_(401|403|404)/.test(msg))
-      return json(502, { error: "The tracker can't open its data. In Netlify, check TRACKER_GITHUB_TOKEN is valid and has Contents access to " + REPO + "." });
+      return json(502, { error: "The tracker can't open its data. In the Cloudflare Worker's Variables and Secrets, check TRACKER_GITHUB_TOKEN is valid and has Contents access to " + REPO + "." });
     return json(502, { error: "Couldn't reach the tracker data. Try again." });
   }
 };
