@@ -793,6 +793,18 @@ openWin=function(id){ _openT(id); if(id==="tracker"){ trkLoad(); clearInterval(t
 trkIcons();
 if(location.hash==="#tracker") setTimeout(function(){ openWin("tracker"); },isMobile()?50:2600);
 window.addEventListener("hashchange",function(){ if(location.hash==="#tracker") openWin("tracker"); });
+// Secret door for the owner: press and hold the AO logo (menu bar or start menu) for a second to open tracker.app.
+// Visitors see nothing new; the tracker itself stays password-locked.
+(function(){
+  var timer=null, fired=false;
+  function start(e){ fired=false; clearTimeout(timer); timer=setTimeout(function(){ fired=true; closeMenus(); closeStart(); openWin("tracker"); },900); }
+  function stop(){ clearTimeout(timer); }
+  $$(".menubar .logo, #startmenu .who .av").forEach(function(el){
+    el.addEventListener("pointerdown",start); el.addEventListener("pointerup",stop); el.addEventListener("pointerleave",stop); el.addEventListener("pointercancel",stop);
+    el.addEventListener("contextmenu",function(e){ e.preventDefault(); });
+    el.addEventListener("click",function(e){ if(fired){ e.preventDefault(); e.stopImmediatePropagation(); fired=false; } },true);
+  });
+})();
 
 /* ================= boot sequence ================= */
 function boot(force){
