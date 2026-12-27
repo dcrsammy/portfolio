@@ -1,6 +1,14 @@
 [build]
   publish = "."
   command = ""
+  # Moved to Cloudflare Workers: skip Netlify builds so they use no Netlify credit.
+  ignore = "exit 0"
 
 [functions]
   directory = "netlify/functions"
+
+[[headers]]
+  for = "/tracker/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"

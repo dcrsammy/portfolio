@@ -1,0 +1,21 @@
+// portfolio on Cloudflare Workers (moved from Netlify). Static files + the old Netlify Functions.
+{
+  "name": "portfolio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/.netlify/functions/*"
+    ],
+    "html_handling": "auto-trailing-slash"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
