@@ -57,8 +57,8 @@ function apply(data, b) {
     if (!name) return "Give the project a name.";
     const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 40) || "p" + Date.now();
     if (data.projects.some((x) => x.id === id)) return "A project with that name already exists.";
-    const kind = ["own", "client", "idea"].includes(b.kind) ? b.kind : "own";
-    data.projects.push({ id, name, kind, status: kind === "idea" ? "Idea" : "In progress", url: "", milestones: [], log: [{ at: now(), note: "Project added", by: "You" }], updatedAt: now() });
+    const kind = ["own", "client", "idea", "career"].includes(b.kind) ? b.kind : "own";
+    data.projects.push({ id, name, kind, status: kind === "idea" ? "Idea" : "In progress", url: "", repos: [], next: String(b.next || "").trim().slice(0, 200), broken: "", needsYou: "", milestones: [], log: [{ at: now(), note: "Project added", by: "You" }], updatedAt: now() });
     return null;
   }
   if (!p) return "Project not found.";
@@ -69,6 +69,23 @@ function apply(data, b) {
   } else if (b.action === "addMilestone") {
     const t = String(b.text || "").trim().slice(0, 120); if (!t) return "Write the milestone first.";
     p.milestones.push({ t, done: false }); addLog(p, "New milestone: " + t);
+  } else if (b.action === "setFields") {
+    // Hub fields: next step, what's broken, what needs you, status and live link.
+    const changed = [];
+    for (const k of ["next", "broken", "needsYou", "status"]) {
+      if (typeof b[k] !== "string") continue;
+      const v = b[k].trim().slice(0, k === "status" ? 60 : 200);
+      if (k === "status" && !v) continue;
+      if ((p[k] || "") !== v) { p[k] = v; changed.push(k); }
+    }
+    if (typeof b.url === "string") {
+      const u = b.url.trim().slice(0, 200);
+      if (u && !/^https:\/\/[^\s"'<>]+$/i.test(u)) return "Use a full https:// link.";
+      if ((p.url || "") !== u) { p.url = u; changed.push("url"); }
+    }
+    if (!changed.length) return "Nothing changed.";
+    const label = { next: "Next step", broken: "Broken", needsYou: "Needs you", status: "Status", url: "Live link" };
+    addLog(p, changed.map((k) => label[k] + ": " + (p[k] || "cleared")).join(" · "));
   } else if (b.action === "log") {
     const t = String(b.text || "").trim(); if (!t) return "Write what changed first.";
     addLog(p, t);
@@ -90,13 +107,18 @@ exports.handler = async (event) => {
   if (!validToken(b.token)) return json(401, { error: "locked" });
 
   try {
-    if (b.action === "list") { const { data } = await readData(); return json(200, { projects: data.projects || [] }); }
+    if (b.action === "list") {
+      const { data, sha } = await readData();
+      // The hub sends back the version it already has; if nothing changed, answer with a few bytes instead of every project.
+      if (sha && b.since && b.since === sha) return json(200, { same: true, sha });
+      return json(200, { projects: data.projects || [], sha });
+    }
     for (let attempt = 0; attempt < 2; attempt++) {
       const { data, sha } = await readData();
       data.projects = data.projects || [];
       const err = apply(data, b);
       if (err) return json(400, { error: err });
-      if (await writeData(data, sha, `Tracker: ${b.action}${b.id ? " " + b.id : ""}`)) return json(200, { projects: data.projects });
+      if (await writeData(data, sha, `Tracker: ${b.action}${b.id ? " " + b.id : ""}`)) return json(200, { projects: data.projects, sha: null });
     }
     return json(409, { error: "Someone else changed the tracker. Try again." });
   } catch (e) {
