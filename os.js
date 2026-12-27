@@ -19,8 +19,6 @@ var SYSTEM=[
   {id:"contact",label:"contact.txt",glyph:"mail",text:"@"}
 ];
 var PROJECTS=[
-  {id:"digitalschool",name:"Digital School",kind:"app",sub:"Learning platform, my own product",status:"Live in beta",url:"https://japasch.netlify.app",host:"japasch.netlify.app",shot:"shots/digitalschool.jpg",
-   desc:"A subscription school teaching digital skills that get people paid by US and UK clients. Learners take courses, submit practical tasks that get graded, and earn certificates employers can verify. It comes with a course builder, grading queue, learner management and analytics.",stack:"Next.js, PostgreSQL (Supabase), Prisma, Paystack, Netlify"},
   {id:"foodtalk",hidden:true,name:"FoodTalk",kind:"app",sub:"Food discovery app, my own product",status:"In development",color:["#ff6b3d","#b3261e"],mark:"Ft",
    desc:"TikTok-style food discovery for Lagos. Restaurants post short videos of their food, and customers order, book a table or leave a review straight from the feed. Payments split automatically between restaurant and platform, with a vendor dashboard and an admin panel.",stack:"React Native, Node.js, PostgreSQL, Paystack Split Payments, Cloudinary"},
   {id:"citypulse",name:"CityPulse NG",kind:"app",sub:"Mobile app, my own product",status:"In testing on Google Play",url:"https://city-pulse.live",host:"city-pulse.live",shot:"shots/citypulse.jpg",
@@ -45,14 +43,7 @@ var ALL=PROJECTS.concat(LAB);
 /* ================= case studies (Selected work) ================= */
 // The flagship projects, told as case studies. Facts only: nothing here is invented.
 var CASES=[
-  {id:"digitalschool",n:"01",name:"Digital School",tag:"Subscription learning platform",shot:"shots/digitalschool.jpg",url:"https://japasch.netlify.app",
-   problem:"People want skills that US and UK companies pay for, but most courses stop at videos, with no practice, feedback or proof employers trust.",
-   built:"A subscription school where learners take courses, submit practical tasks that get graded, and earn certificates that anyone can verify.",
-   features:["Paid memberships with Paystack","Course builder for lessons and practical tasks","Grading queue with feedback to learners","Certificates with a public verification page","Learner management and analytics"],
-   stack:["Next.js","PostgreSQL (Supabase)","Prisma","Paystack","Netlify"],
-   arch:["Learner","Next.js app","PostgreSQL","Paystack subscriptions","Certificate verification page"],
-   eng:["Role-based access for learners, graders and admins","Relational data model for courses, tasks, submissions and certificates","Public certificate verification by ID"]},
-  {id:"nostalgic",n:"02",name:"Nostalgic Ambition",tag:"Drop-based fashion e-commerce",shot:"shots/nostalgic.jpg",url:"https://nostalgicambition.com",
+  {id:"nostalgic",n:"01",name:"Nostalgic Ambition",tag:"Drop-based fashion e-commerce",shot:"shots/nostalgic.jpg",url:"https://nostalgicambition.com",
    problem:"A streetwear label selling in limited drops needs scarcity and hype, without losing orders to DMs and screenshots.",
    built:"The label's own store, built around password-gated drops, with checkout, order tracking and an admin the team runs themselves.",
    features:["Password-gated drops and member sign-in","Polaroid-style product grid","Paystack checkout and WhatsApp ordering","Order and member emails","Admin for products, stock and orders, plus order tracking"],
@@ -62,7 +53,7 @@ var CASES=[
 ];
 // Real client words only. Add entries like {quote:"…", name:"…", role:"…, Company"} and proof.txt appears on the desktop.
 var TESTIMONIALS=[];
-var FEATURED=["digitalschool","nostalgic","citypulse","mayree"];
+var FEATURED=["nostalgic","citypulse","mayree"];
 function proj(id){ for(var i=0;i<ALL.length;i++) if(ALL[i].id===id) return ALL[i]; }
 function sys(id){ for(var i=0;i<SYSTEM.length;i++) if(SYSTEM[i].id===id) return SYSTEM[i]; }
 
@@ -432,7 +423,7 @@ $("#pay").addEventListener("click",function(){
 renderOrder();
 
 /* ================= 3D phone ================= */
-var SHOW=["digitalschool","mayree","citypulse","nostalgic"].map(proj), cur=0, phoneActive=false, three=null;
+var SHOW=["mayree","citypulse","nostalgic"].map(proj), cur=0, phoneActive=false, three=null;
 SHOW.forEach(function(p,i){ var d=document.createElement("button"); d.type="button"; d.setAttribute("aria-label","Show "+p.name); d.addEventListener("click",function(){ goShow(i); }); $("#dots").appendChild(d); });
 function caption(){
   var p=SHOW[cur]; $("#show-name").textContent=p.name; $("#show-link").href=p.url; $("#show-link").textContent=t("visit");
@@ -589,14 +580,13 @@ function offline(q){
   if(has(/\bai\b|artificial|chatbot|gpt|claude/)) return {reply:"He builds AI features into real products. This terminal you're typing in is one, running on Claude.",open:["p-olawaleos"],cta:false};
   if(has(/china|chinese|import|mandarin|中文|你/)) return {reply:"Olawale speaks Mandarin and studied in China. He was a retained developer for two trading companies there. 他会说中文，欢迎用中文联系他。",open:["story"],cta:true};
   if(has(/ẹ|ọ|ṣ|yoruba|yorùbá|bawo|e kaa/)) return {reply:"Bẹ́ẹ̀ni! Olawale ń sọ Yorùbá. Ó ń kọ́ ojú òpó wẹ́ẹ̀bù, ilé ìtajà orí ayélujára àti áàpù fún àwọn oníṣòwò. Kọ̀wé sí i lórí WhatsApp.",open:["about"],cta:true};
-  if(has(/school|course|learn|teach|education|certificate|academy/)) return {reply:"Olawale built a full online school: subscriptions, courses, graded tasks, verifiable certificates and an admin course builder. It's live in beta as Digital School.",open:["p-digitalschool"],cta:false};
   if(has(/hair|braid|wig|stylist/)) return {reply:"For hair and beauty businesses he builds booking sites with a product shop and fixed time slots, so a stylist can never be double-booked. Sadora Beauty Hub in Ajah is live.",open:["p-sadora"],cta:false};
   if(has(/bank|fintech|finance|payment app|money/)) return {reply:"He's currently building the customer web app for a US banking client, and he has built payments into almost every project with Paystack and Stripe.",open:["p-bankapp"],cta:false};
   if(has(/store|shop|ecommerce|e-commerce|sell|fashion|cloth|bag|product/)) return {reply:"Online stores are his speciality: product pages, Paystack or Stripe checkout, and an admin panel you run yourself. Look at Mayree, a luxury handbag store, and Nostalgic Ambition, a drop-based streetwear store.",open:["p-mayree","p-nostalgic"],cta:false};
   if(has(/uk|london|england|britain|stripe|usa|america/)) return {reply:"He works with UK and US clients remotely and overlaps fully with UK hours from Lagos. Payments run on Stripe for UK and US customers.",open:["services"],cta:false};
   if(has(/how long|time|fast|deadline|when/)) return {reply:"It depends on scope, but you see a working preview early rather than waiting for the end. Share what you need and he'll give you a timeline with the quote.",open:["services"],cta:true};
-  if(has(/built|portfolio|projects|case stud/)) return {reply:"Start with the case studies in selected-work: Digital School and Nostalgic Ambition. Each shows the problem, what he built and how it works.",open:["selected"]};
-  if(has(/who|about|background|experience/)) return {reply:"Olawale is a product engineer and full-stack developer. He designs and builds websites, SaaS platforms, mobile apps and business systems end to end, and runs products of his own, like Digital School and CityPulse NG. He studied and worked in China before founding DCR Agency.",open:["story"],cta:false};
+  if(has(/built|portfolio|projects|case stud/)) return {reply:"Start with the Nostalgic Ambition case study in selected-work. It shows the problem, what he built and how it works.",open:["selected"]};
+  if(has(/who|about|background|experience/)) return {reply:"Olawale is a product engineer and full-stack developer. He designs and builds websites, SaaS platforms, mobile apps and business systems end to end, and runs products of his own, like CityPulse NG. He studied and worked in China before founding DCR Agency.",open:["story"],cta:false};
   if(has(/work|built|portfolio|project|example/)) return {reply:"Here's his work folder: online stores, apps and business websites for clients in Nigeria, the UK and beyond.",open:["work"],cta:false};
   if(has(/hire|contact|whatsapp|email|talk|start|call|meet|book a/)) return {reply:"The fastest way is WhatsApp. Tell him what your business does and what you need. If you'd rather talk it through, book a 30-minute call at a time that suits you.",open:["contact"],cta:true};
   return {reply:"I can tell you what Olawale builds, show you examples, or help you start a project. Try asking about online stores, apps, restaurants, booking sites or pricing.",open:[],cta:false};
