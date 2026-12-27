@@ -1,6 +1,8 @@
 [build]
   publish = "."
   command = ""
+  # Moved to Cloudflare Workers: skip Netlify builds so they use no Netlify credit.
+  ignore = "exit 0"
 
 [functions]
   directory = "netlify/functions"
