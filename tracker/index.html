@@ -90,8 +90,8 @@ header h1{font-size:1.25rem;font-weight:700;flex:1}
 <script>
 (function(){
 "use strict";
-var KEY="os-trk", API="/.netlify/functions/tracker", POLL=30000;
-var tok=null, projects=[], sig="", open={}, prevPct={}, filter="you", q="", msg="", lastSync=0, state="", timer=null, busy=false, pending=false;
+var KEY="os-trk", API="/.netlify/functions/tracker", POLL=60000;
+var tok=null, projects=[], sig="", ver="", open={}, prevPct={}, filter="you", q="", msg="", lastSync=0, state="", timer=null, busy=false, pending=false;
 try{ tok=localStorage.getItem(KEY); }catch(e){}
 var app=document.getElementById("app");
 function el(t,c,txt){ var e=document.createElement(t); if(c) e.className=c; if(txt!=null) e.textContent=txt; return e; }
@@ -129,11 +129,12 @@ function login(){
 function load(force){
   if(!tok){ login(); return; }
   if(busy) return; busy=true;
-  return api({action:"list"}).then(function(d){
+  return api({action:"list",since:force?"":ver}).then(function(d){
     busy=false;
+    if(d.same){ state="on"; lastSync=Date.now(); msg=""; paintLive(); return; }
     if(d._s===401){ save(null); login(); return; }
     if(!d.projects){ state="err"; msg=d.error||"Couldn't reach the tracker."; render(); return; }
-    state="on"; lastSync=Date.now();
+    state="on"; lastSync=Date.now(); ver=d.sha||"";
     var s=JSON.stringify(d.projects);
     if(force||s!==sig){ sig=s; projects=d.projects; msg="";
       if(!force&&editing()){ pending=true; paintLive(); return; } // don't wipe what you're typing
@@ -156,7 +157,7 @@ function paintLive(){
 function act(body){
   api(body).then(function(d){
     if(d._s===401){ save(null); login(); return; }
-    if(d.projects){ projects=d.projects; sig=JSON.stringify(projects); msg=""; lastSync=Date.now(); state="on"; } else msg=d.error||"Couldn't save that. Try again.";
+    if(d.projects){ projects=d.projects; sig=JSON.stringify(projects); ver=""; msg=""; lastSync=Date.now(); state="on"; } else msg=d.error||"Couldn't save that. Try again.";
     render();
   });
 }
@@ -211,7 +212,7 @@ function render(){
   foot.appendChild(add);
   var lo=el("button","btn sm","Lock this device"); lo.type="button"; lo.onclick=function(){ save(null); login(); }; foot.appendChild(lo);
   app.appendChild(foot);
-  app.appendChild(el("p","hint","Updates by itself every 30 seconds while open, and the moment you come back to it. Add to your home screen from the browser's Share or menu button."));
+  app.appendChild(el("p","hint","Checks for changes every minute while open, and the moment you come back to it. Add to your home screen from the browser's Share or menu button."));
   window.scrollTo(0,y);
 }
 function paintList(){

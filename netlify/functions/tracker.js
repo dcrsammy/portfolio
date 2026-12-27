@@ -107,13 +107,18 @@ exports.handler = async (event) => {
   if (!validToken(b.token)) return json(401, { error: "locked" });
 
   try {
-    if (b.action === "list") { const { data } = await readData(); return json(200, { projects: data.projects || [] }); }
+    if (b.action === "list") {
+      const { data, sha } = await readData();
+      // The hub sends back the version it already has; if nothing changed, answer with a few bytes instead of every project.
+      if (sha && b.since && b.since === sha) return json(200, { same: true, sha });
+      return json(200, { projects: data.projects || [], sha });
+    }
     for (let attempt = 0; attempt < 2; attempt++) {
       const { data, sha } = await readData();
       data.projects = data.projects || [];
       const err = apply(data, b);
       if (err) return json(400, { error: err });
-      if (await writeData(data, sha, `Tracker: ${b.action}${b.id ? " " + b.id : ""}`)) return json(200, { projects: data.projects });
+      if (await writeData(data, sha, `Tracker: ${b.action}${b.id ? " " + b.id : ""}`)) return json(200, { projects: data.projects, sha: null });
     }
     return json(409, { error: "Someone else changed the tracker. Try again." });
   } catch (e) {
