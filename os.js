@@ -46,8 +46,6 @@ var PROJECTS=[
    desc:"A website for Lagos car dealers: every car on the yard with real photos, mileage and the price on the glass, filters by brand and budget, and one-tap call or WhatsApp. Built to pitch dealers like BimBim Autos.",stack:"HTML, CSS, JavaScript, WhatsApp"},
   {id:"isinmi",name:"Isinmi Stays",kind:"site",sub:"Short-let booking website",status:"Demo",url:"/demos/isinmi/",host:"demo",shot:"shots/isinmi.jpg",
    desc:"A booking site for short-let hosts in Ikoyi, Lekki and Victoria Island. Guests pick dates, see the real price and book straight with the host on WhatsApp.",stack:"HTML, CSS, JavaScript, WhatsApp"},
-  {id:"stylefinder",name:"Style Finder",kind:"app",sub:"AI personal stylist, my own product",status:"In development",url:"https://stylefinde.netlify.app",host:"stylefinde.netlify.app",shot:"shots/stylefinder.jpg",
-   desc:"Upload a selfie and a full-length photo, and AI works out your skin tone, undertone, colour palette and body shape, then recommends clothes that suit you. A colour drape on your own selfie confirms the palette, and a full style report is the paid upgrade. Photos are analysed and deleted, never stored.",stack:"JavaScript, Claude vision, Netlify Functions"},
   {id:"fitcheck",name:"FitCheck",kind:"app",sub:"AI stylist, my own product",status:"Back soon",color:["#7b5cff","#3b2a8f"],mark:"Fc",
    desc:"An AI stylist. Upload your wardrobe, get outfits built from what you already own, and plan what to wear for the week. Paid plans with usage limits.",stack:"Claude API, Supabase, Cloudinary, Paystack subscriptions"},
   {id:"eirlyn",name:"Eirlyn",kind:"app",sub:"Platform for the US and UK",status:"MVP complete",color:["#1f6f6b","#0e3b43"],mark:"Ei",
@@ -74,7 +72,7 @@ var LAB=[
 ];
 var ALL=PROJECTS.concat(LAB);
 /* ================= case studies (Selected work) ================= */
-// The five flagship projects, told as case studies. Facts only: nothing here is invented.
+// The four flagship projects, told as case studies. Facts only: nothing here is invented.
 var CASES=[
   {id:"staye",n:"01",name:"STAYÉ",tag:"Luxury apartment booking platform",shot:"shots/staye.jpg",url:"https://staye.netlify.app",
    problem:"Visitors flying into Lagos struggle to find short-let apartments they can trust, and apartment owners have no channel that proves their quality.",
@@ -97,14 +95,7 @@ var CASES=[
    stack:["Next.js","PostgreSQL (Supabase)","Prisma","Paystack","Netlify"],
    arch:["Learner","Next.js app","PostgreSQL","Paystack subscriptions","Certificate verification page"],
    eng:["Role-based access for learners, graders and admins","Relational data model for courses, tasks, submissions and certificates","Public certificate verification by ID"]},
-  {id:"stylefinder",n:"04",name:"Style Finder",tag:"AI personal stylist",shot:"shots/stylefinder.jpg",url:"https://stylefinde.netlify.app",
-   problem:"Most people don't know their colouring or body shape, so style advice they read online rarely fits them.",
-   built:"An AI stylist: a selfie gives skin tone, undertone, hair and contrast, a full-length photo gives body shape, and the app turns that into a colour palette and outfit guidance.",
-   features:["Selfie analysis into one of 12 colour seasons with a curated palette","Body shape and proportions from a full-length photo","Colour drape on your own selfie to confirm the palette","Style cards for men's and women's looks, including native wear","Photos are analysed and deleted, never stored"],
-   stack:["JavaScript","Claude vision","Netlify Functions"],
-   arch:["Browser (photos resized locally)","Serverless function","Claude vision model","Structured result: season, palette, body shape"],
-   eng:["Server-side API key: the browser never sees model credentials","Strict structured output from the model, validated before display","Privacy by design: no image storage"]},
-  {id:"nostalgic",n:"05",name:"Nostalgic Ambition",tag:"Drop-based fashion e-commerce",shot:"shots/nostalgic.jpg",url:"https://nostalgicambition.com",
+  {id:"nostalgic",n:"04",name:"Nostalgic Ambition",tag:"Drop-based fashion e-commerce",shot:"shots/nostalgic.jpg",url:"https://nostalgicambition.com",
    problem:"A streetwear label selling in limited drops needs scarcity and hype, without losing orders to DMs and screenshots.",
    built:"The label's own store, built around password-gated drops, with checkout, order tracking and an admin the team runs themselves.",
    features:["Password-gated drops and member sign-in","Polaroid-style product grid","Paystack checkout and WhatsApp ordering","Order and member emails","Admin for products, stock and orders, plus order tracking"],
@@ -114,7 +105,7 @@ var CASES=[
 ];
 // Real client words only. Add entries like {quote:"…", name:"…", role:"…, Company"} and proof.txt appears on the desktop.
 var TESTIMONIALS=[];
-var FEATURED=["staye","leadforge","digitalschool","stylefinder","nostalgic","citypulse","mayree","afrosteeze"];
+var FEATURED=["staye","leadforge","digitalschool","nostalgic","citypulse","mayree","afrosteeze"];
 function proj(id){ for(var i=0;i<ALL.length;i++) if(ALL[i].id===id) return ALL[i]; }
 function sys(id){ for(var i=0;i<SYSTEM.length;i++) if(SYSTEM[i].id===id) return SYSTEM[i]; }
 
@@ -651,7 +642,7 @@ function offline(q){
   if(has(/store|shop|ecommerce|e-commerce|sell|fashion|cloth|bag|product/)) return {reply:"Online stores are his speciality: product pages, Paystack or Stripe checkout, and an admin panel you run yourself. Look at Mayree, a luxury handbag store, and AFRO STEEZE, a 20+ page fashion store.",open:["p-mayree","p-afrosteeze"],cta:false};
   if(has(/uk|london|england|britain|stripe|usa|america/)) return {reply:"He works with UK and US clients remotely and overlaps fully with UK hours from Lagos. Payments run on Stripe, and OMAQ Foods is a UK client site.",open:["p-omaq"],cta:false};
   if(has(/how long|time|fast|deadline|when/)) return {reply:"It depends on scope, but you see a working preview early rather than waiting for the end. Share what you need and he'll give you a timeline with the quote.",open:["services"],cta:true};
-  if(has(/built|portfolio|projects|case stud/)) return {reply:"Start with the five case studies in selected-work: STAYÉ, LeadForge, Digital School, Style Finder and Nostalgic Ambition. Each shows the problem, what he built and how it works.",open:["selected"]};
+  if(has(/built|portfolio|projects|case stud/)) return {reply:"Start with the four case studies in selected-work: STAYÉ, LeadForge, Digital School and Nostalgic Ambition. Each shows the problem, what he built and how it works.",open:["selected"]};
   if(has(/who|about|background|experience/)) return {reply:"Olawale is a product engineer and full-stack developer. He designs and builds websites, SaaS platforms, mobile apps and business systems end to end, and runs products of his own, like STAYÉ and LeadForge. He studied and worked in China before founding DCR Agency.",open:["story"],cta:false};
   if(has(/work|built|portfolio|project|example/)) return {reply:"Here's his work folder: online stores, apps and business websites for clients in Nigeria, the UK and beyond.",open:["work"],cta:false};
   if(has(/hire|contact|whatsapp|email|talk|start|call|meet|book a/)) return {reply:"The fastest way is WhatsApp. Tell him what your business does and what you need. If you'd rather talk it through, book a 30-minute call at a time that suits you.",open:["contact"],cta:true};
