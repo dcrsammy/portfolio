@@ -26,7 +26,7 @@ var PROJECTS=[
    desc:"Finds businesses with weak websites or none, reads their sites in a real browser, collects every contact route, scores the opportunity and drafts the WhatsApp and email outreach, with a pipeline from new to won.",stack:"TypeScript, Cloudflare Workers, PostgreSQL (Supabase), Claude API"},
   {id:"digitalschool",name:"Digital School",kind:"app",sub:"Learning platform, my own product",status:"Live in beta",url:"https://japasch.netlify.app",host:"japasch.netlify.app",shot:"shots/digitalschool.jpg",
    desc:"A subscription school teaching digital skills that get people paid by US and UK clients. Learners take courses, submit practical tasks that get graded, and earn certificates employers can verify. It comes with a course builder, grading queue, learner management and analytics.",stack:"Next.js, PostgreSQL (Supabase), Prisma, Paystack, Netlify"},
-  {id:"foodtalk",name:"FoodTalk",kind:"app",sub:"Food discovery app, my own product",status:"In development",color:["#ff6b3d","#b3261e"],mark:"Ft",
+  {id:"foodtalk",hidden:true,name:"FoodTalk",kind:"app",sub:"Food discovery app, my own product",status:"In development",color:["#ff6b3d","#b3261e"],mark:"Ft",
    desc:"TikTok-style food discovery for Lagos. Restaurants post short videos of their food, and customers order, book a table or leave a review straight from the feed. Payments split automatically between restaurant and platform, with a vendor dashboard and an admin panel.",stack:"React Native, Node.js, PostgreSQL, Paystack Split Payments, Cloudinary"},
   {id:"citypulse",name:"CityPulse NG",kind:"app",sub:"Mobile app, my own product",status:"In testing on Google Play",url:"https://city-pulse.live",host:"city-pulse.live",shot:"shots/citypulse.jpg",
    desc:"A city app for Lagos: find places and events, book reservations and chat with vendors, all in one place, with a vendor dashboard behind it. Designed and built solo, from backend to Play Store.",stack:"React Native, Node.js, PostgreSQL, Socket.IO, Paystack"},
@@ -54,8 +54,8 @@ var PROJECTS=[
    desc:"Legacy and estate planning: an investment dashboard, time-locked Legacy Capsules, a beneficiary portal, identity checks and an admin dashboard.",stack:"React, TypeScript, Supabase, Stripe, Persona/Onfido"},
   {id:"nostalgic",name:"Nostalgic Ambition",kind:"store",sub:"Online store, my own label",status:"Live",url:"https://nostalgicambition.com",host:"nostalgicambition.com",color:["#1c1c1c","#3d3a33"],mark:"NA",
    desc:"A Lagos streetwear label's store built around limited drops: password-gated releases, a polaroid-style product grid, Paystack checkout, order tracking and an admin panel.",stack:"Supabase, Paystack, Resend, Cloudinary, Netlify"},
-  {id:"sadora",name:"Sadora Beauty Hub",kind:"site",sub:"Client, beauty studio in Ajah",status:"Live",color:["#e7b7c1","#b0697a"],mark:"Sb",
-   desc:"A luxury landing page for a women-only beauty studio, with service packages and booking straight through WhatsApp. Built mobile-first, because that's where her clients find her.",stack:"HTML, CSS, JavaScript, Netlify"},
+  {id:"sadora",name:"Sadora Beauty Hub",kind:"site",sub:"Client, beauty studio in Ajah",status:"Live",url:"https://sadora-beauty-hub.akomssammy.workers.dev",host:"sadora-beauty-hub",color:["#e7b7c1","#b0697a"],mark:"Sb",
+   desc:"A website for a beauty studio in Ajah: online booking that can never double-book a chair, a product shop with checkout to WhatsApp, and an admin the owner runs from her phone. Built mobile-first, because that's where her clients find her.",stack:"HTML, CSS, JavaScript, Supabase, Cloudflare"},
   {id:"sino",name:"Sino Africa Trading",kind:"site",sub:"Client, trade company in Abuja",status:"Live",url:"https://sinoafrica.netlify.app",host:"sinoafrica.netlify.app",shot:"shots/sino.jpg",
    desc:"A five-page website for a China–Nigeria trade and logistics company, explaining its services and how importing with them works.",stack:"HTML, CSS, JavaScript, Netlify"},
   {id:"dcrclothier",hidden:true,name:"DCR Clothier",kind:"store",sub:"Online store",status:"Live",url:"https://dcrclothier.netlify.app",host:"dcrclothier.netlify.app",shot:"shots/dcrclothier.jpg",
@@ -489,7 +489,7 @@ SHOW.forEach(function(p,i){ var d=document.createElement("button"); d.type="butt
 function caption(){
   var p=SHOW[cur]; $("#show-name").textContent=p.name; $("#show-link").href=p.url; $("#show-link").textContent=t("visit");
   var st=$("#show-status"); st.textContent=p.status; st.className="badge "+stClass(p.status);
-  $$("#dots button").forEach(function(d,i){ d.setAttribute("aria-current",i===cur?"true":"false"); }); $("#fb-img").src=p.shot;
+  $$("#dots button").forEach(function(d,i){ d.setAttribute("aria-current",i===cur?"true":"false"); }); $("#fb-img").src=p.shot; $("#fb-img").alt=p.name+" on a phone";
 }
 var goShow=function(i){ cur=(i+SHOW.length)%SHOW.length; caption(); };
 caption();
@@ -635,7 +635,7 @@ function localCommand(q){
 function offline(q){
   var s=q.toLowerCase(), has=function(re){ return re.test(s); };
   if(has(/price|cost|how much|budget|quote|₦|naira|£|\$|fee|charge/)) return {reply:"Every project is quoted on scope after a short chat, so you only pay for what your business needs. Tell Olawale what you sell and what customers should be able to do, and he'll send a quote, usually the same day.",open:["services"],cta:true};
-  if(has(/restaurant|food|kitchen|cater|order|menu|delivery/)) return {reply:"For restaurants, Olawale builds ordering sites where customers pay online and every order lands on your WhatsApp instantly. Try the live demo, see OMAQ Foods, and look at FoodTalk, his food discovery app in development.",open:["orders","p-omaq","p-foodtalk"],cta:true};
+  if(has(/restaurant|food|kitchen|cater|order|menu|delivery/)) return {reply:"For restaurants, Olawale builds ordering sites where customers pay online and every order lands on your WhatsApp instantly. Try the live demo and see OMAQ Foods, a UK catering client.",open:["orders","p-omaq"],cta:true};
   if(has(/salon|beauty|book|appointment|studio|spa|barber/)) return {reply:"He builds booking sites with your services, prices and WhatsApp booking built in, mobile-first because that's where your clients are. Sadora Beauty Hub in Ajah is a good example.",open:["p-sadora"],cta:false};
   if(has(/app|mobile|android|ios|startup|mvp|saas|platform/)) return {reply:"Yes. He builds Android and iOS apps and startup MVPs end to end, from database to Play Store. CityPulse NG is his Lagos city app, and Eirlyn is an MVP for the US and UK market.",open:["p-citypulse","p-eirlyn"],cta:false};
   if(has(/\bai\b|artificial|chatbot|gpt|claude/)) return {reply:"He builds AI features into real products. FitCheck is his AI stylist, and this terminal you're typing in is one too.",open:["p-fitcheck"],cta:false};
