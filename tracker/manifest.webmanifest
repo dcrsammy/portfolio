@@ -1,0 +1,15 @@
+{
+  "name": "Olawale Hub",
+  "short_name": "Hub",
+  "description": "Private hub for all of Olawale's projects",
+  "start_url": "/tracker/",
+  "scope": "/tracker/",
+  "display": "standalone",
+  "background_color": "#0f1529",
+  "theme_color": "#0f1529",
+  "icons": [
+    { "src": "/tracker/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/tracker/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/tracker/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
