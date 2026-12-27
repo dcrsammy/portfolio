@@ -570,19 +570,81 @@ function setReadOnly(){
 /* ---------- initial render ---------- */
 renderServices(); renderDays(); renderSlots(); renderSummary(); renderShop(); renderCartCount();
 
+/* ---------- demo storage: works without a backend, saved in this browser ---------- */
+function localDb(){
+  const KEY="adunni-demo-db";
+  const read=()=>{ try{ return JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){ return null; } };
+  let data=read();
+  if(!data){
+    /* a few taken chairs so the calendar looks lived-in */
+    data={}; let added=0;
+    for(const d of days().slice(1)){
+      const ds=iso(d); if(STUDIO.closedWeekdays.includes(d.getDay())) continue;
+      const t=STUDIO.times[(added*3+1)%STUDIO.times.length];
+      data["slots/"+slotId(ds,t)]={taken:true,date:ds,time:t,service:"braids",by:"demo",bookingId:"seed"+added,at:Date.now()};
+      if(++added>=4) break;
+    }
+  }
+  const subs=new Set();
+  const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+  const persist=()=>{ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} };
+  const notify=()=>subs.forEach(fn=>{ try{ fn(); }catch(e){} });
+  persist();
+  window.addEventListener("storage", e=>{ if(e.key===KEY){ data=read()||{}; notify(); } });
+  const snap=(id,v)=>({id, exists:v!==undefined, data:()=>clone(v)});
+  const merge=(a,b)=>{ const o=Object.assign({},a); for(const k in b){ const bv=b[k]; o[k]=(bv&&typeof bv==="object"&&!Array.isArray(bv)&&o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k]))?merge(o[k],bv):bv; } return o; };
+  const write=fn=>{ fn(); persist(); setTimeout(notify,0); return Promise.resolve(); };
+  const doc=path=>{
+    const id=path.split("/").slice(1).join("/");
+    return {
+      get:async()=>snap(id, clone(data[path])),
+      set:d=>write(()=>{ data[path]=clone(d); }),
+      update:d=>data[path]===undefined ? Promise.reject({code:"not_found"}) : write(()=>{ data[path]=merge(data[path], clone(d)); }),
+      delete:()=>write(()=>{ delete data[path]; }),
+      acquire:async()=>({acquired:true}),
+      onSnapshot(cb){ const fn=()=>cb(snap(id, clone(data[path]))); subs.add(fn); fn(); return ()=>subs.delete(fn); }
+    };
+  };
+  const query=(name,filter)=>({
+    where:(f,op,v)=>query(name,{f,op,v}),
+    onSnapshot(cb){
+      const fn=()=>{
+        const docs=Object.keys(data).filter(p=>p.startsWith(name+"/")).map(p=>snap(p.slice(name.length+1), data[p])).filter(d=>{
+          if(!filter) return true; const x=d.data()[filter.f];
+          return filter.op===">=" ? x>=filter.v : filter.op==="==" ? x===filter.v : true;
+        });
+        cb({docs});
+      };
+      subs.add(fn); fn(); return ()=>subs.delete(fn);
+    }
+  });
+  return {doc, collection:name=>query(name,null)};
+}
+function demoUid(){
+  try{ let u=localStorage.getItem("adunni-demo-uid"); if(!u){ u="guest-"+newId(); localStorage.setItem("adunni-demo-uid",u); } return u; }
+  catch(e){ return "guest-"+newId(); }
+}
+
 /* ---------- connect live data ---------- */
 (async () => {
-  const use = window.claude && window.claude.use;
-  if(!use){ $("#nextOpen").textContent="This is a demo, so live availability is switched off."; setReadOnly(); return; }
-  const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
-  S.db=db; S.userCap=user;
-  if(!db){ $("#nextOpen").textContent="Sign in to see live availability."; setReadOnly(); return; }
-  if(user){
-    S.uid = await user.id();
-    S.isOwner = await user.isOwner();
-    const w = await user.can("data.write");
-    if(w===false || !S.uid) setReadOnly();
+  let db;
+  if(window.claude && window.claude.use){
+    const [rdb, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    db=rdb; S.userCap=user;
+    if(!db){ $("#nextOpen").textContent="Sign in to see live availability."; setReadOnly(); return; }
+    if(user){
+      S.uid = await user.id();
+      S.isOwner = await user.isOwner();
+      const w = await user.can("data.write");
+      if(w===false || !S.uid) setReadOnly();
+    }
+  } else {
+    /* no backend here (portfolio preview): run fully in this browser */
+    db=localDb(); S.uid=demoUid(); S.isOwner=true;
+    const b=$("#banner"); b.hidden=false;
+    b.textContent="Demo mode: bookings and orders are saved in this browser only. The Manage tab shows what the studio owner sees.";
   }
+  S.db=db;
   if(S.isOwner) $("#manageTab").hidden=false;
 
   const today=iso(new Date());
