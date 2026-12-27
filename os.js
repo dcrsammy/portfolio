@@ -738,6 +738,7 @@ function trkRender(){
   var sum=mkEl("div","trk-sum");
   [[trkProjects.length,"projects"],[trkProjects.filter(function(p){return trkBucket(p)==="live"}).length,"live"],[trkProjects.filter(function(p){return trkBucket(p)==="build"}).length,"in progress"]].forEach(function(x){ var d=mkEl("div"); d.appendChild(mkEl("b",null,String(x[0]))); d.appendChild(mkEl("span",null,x[1])); sum.appendChild(d); });
   body.appendChild(sum);
+  var hub=mkEl("a","btn sm dark","Open the full hub (phone and laptop) ↗"); hub.href="/tracker/"; hub.target="_blank"; hub.rel="noopener"; hub.style.justifySelf="start"; body.appendChild(hub);
   var over=mkEl("div","trk-over"); var row=mkEl("div","row"); row.appendChild(mkEl("span",null,"Overall progress")); row.appendChild(mkEl("span",null,avg+"%")); over.appendChild(row);
   var ob=mkEl("div","trk-bar"); var oi=mkEl("i"); ob.appendChild(oi); over.appendChild(ob);
   var latest=trkProjects.slice().sort(function(a,b){ return (b.updatedAt||"").localeCompare(a.updatedAt||""); })[0];
@@ -765,7 +766,9 @@ function trkCard(p){
   var bump=mkEl("span","bump"); top.appendChild(bump); top.appendChild(mkEl("span","pct",P+"%")); h.appendChild(top);
   var bar=mkEl("div","trk-bar"); bar.style.marginTop="7px"; var fi=mkEl("i"); bar.appendChild(fi); h.appendChild(bar);
   var meta=mkEl("div","trk-meta"); meta.appendChild(mkEl("span",null,ms.length?done+" of "+ms.length+" milestones":"No milestones yet")); meta.appendChild(mkEl("span",null,"Updated "+trkAgo(p.updatedAt))); h.appendChild(meta);
-  var lg=(p.log||[])[0]; if(lg) h.appendChild(mkEl("p","trk-last",(lg.by==="Claude"?"Claude: ":"")+lg.note));
+  if(p.needsYou) h.appendChild(mkEl("p","trk-last trk-you","Needs you: "+p.needsYou));
+  if(p.next) h.appendChild(mkEl("p","trk-last","Next: "+p.next));
+  else { var lg=(p.log||[])[0]; if(lg) h.appendChild(mkEl("p","trk-last",(lg.by==="Claude"?"Claude: ":"")+lg.note)); }
   h.onclick=function(){ trkOpen[p.id]=!trkOpen[p.id]; trkRender(); };
   c.appendChild(h);
   var before=trkPrev[p.id]; fi.style.width=(before==null?P:before)+"%";
