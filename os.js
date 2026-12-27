@@ -12,7 +12,6 @@ var SYSTEM=[
   {id:"ask",label:"ask.sh",glyph:"term",text:">_"},
   {id:"selected",label:"selected-work",glyph:"folder",text:""},
   {id:"work",label:"all-work",glyph:"folder",text:""},
-  {id:"lab",label:"lab",glyph:"folder lab",text:""},
   {id:"orders",label:"Orders.app",glyph:"app",text:"₦"},
   {id:"phone",label:"Phone.3d",glyph:"cube",text:"3D"},
   {id:"services",label:"services.txt",glyph:"file",text:"TXT"},
@@ -20,10 +19,6 @@ var SYSTEM=[
   {id:"contact",label:"contact.txt",glyph:"mail",text:"@"}
 ];
 var PROJECTS=[
-  {id:"staye",name:"STAYÉ",kind:"app",sub:"Booking platform, my own product",status:"Live preview",url:"https://staye.netlify.app",host:"staye.netlify.app",shot:"shots/staye.jpg",
-   desc:"Luxury apartment booking for visitors to Lagos: verified apartments, live availability, Paystack payments split between vendors and the platform, vendor memberships, seasonal pricing, Airbnb and Booking.com calendar sync, concierge extras and verified reviews.",stack:"Next.js, TypeScript, Prisma, PostgreSQL (Supabase), Paystack, Resend, Cloudinary"},
-  {id:"leadforge",name:"LeadForge",kind:"app",sub:"AI lead finder, my own product",status:"In development",color:["#2b385f","#0f1529"],mark:"LF",
-   desc:"Finds businesses with weak websites or none, reads their sites in a real browser, collects every contact route, scores the opportunity and drafts the WhatsApp and email outreach, with a pipeline from new to won.",stack:"TypeScript, Cloudflare Workers, PostgreSQL (Supabase), Claude API"},
   {id:"digitalschool",name:"Digital School",kind:"app",sub:"Learning platform, my own product",status:"Live in beta",url:"https://japasch.netlify.app",host:"japasch.netlify.app",shot:"shots/digitalschool.jpg",
    desc:"A subscription school teaching digital skills that get people paid by US and UK clients. Learners take courses, submit practical tasks that get graded, and earn certificates employers can verify. It comes with a course builder, grading queue, learner management and analytics.",stack:"Next.js, PostgreSQL (Supabase), Prisma, Paystack, Netlify"},
   {id:"foodtalk",hidden:true,name:"FoodTalk",kind:"app",sub:"Food discovery app, my own product",status:"In development",color:["#ff6b3d","#b3261e"],mark:"Ft",
@@ -32,70 +27,32 @@ var PROJECTS=[
    desc:"A city app for Lagos: find places and events, book reservations and chat with vendors, all in one place, with a vendor dashboard behind it. Designed and built solo, from backend to Play Store.",stack:"React Native, Node.js, PostgreSQL, Socket.IO, Paystack"},
   {id:"mayree",name:"Mayree",kind:"store",sub:"Online store",status:"Live",url:"https://mayree.co",host:"mayree.co",shot:"shots/mayree.jpg",
    desc:"A luxury handbag brand and store with two product lines, The Edit and By Request, a video-led homepage, Paystack checkout and an admin panel with a content editor.",stack:"Supabase, Paystack, custom admin"},
-  {id:"afrosteeze",name:"AFRO STEEZE",kind:"store",sub:"Client, Nigerian fashion brand",status:"Live",url:"https://afrosteeeze.com",host:"afrosteeeze.com",shot:"shots/afrosteeze.jpg",
-   desc:"A 20+ page custom store with its own admin panel. I also fixed the async Paystack callback issue that quietly breaks checkout on a lot of Nigerian stores.",stack:"JavaScript, Cloudinary, Paystack, Netlify"},
-  {id:"omaq",name:"OMAQ Foods",kind:"site",sub:"Client, UK catering business",status:"Live",url:"https://omaqfoods.netlify.app",host:"omaqfoods.netlify.app",shot:"shots/omaq.jpg",
-   desc:"Online ordering for a UK African catering business. Customers pay by card, and every new order lands on the owner's WhatsApp. The owner manages everything from a password-protected dashboard.",stack:"Stripe Checkout, Supabase, Netlify Functions"},
   {id:"bankapp",name:"Banking web app",kind:"app",sub:"Client, US fintech",status:"In development",color:["#1f3a5f","#0b1a2e"],mark:"$",
    desc:"The customer web app for a US banking client that moves real money. The client handles licensing and banking partners, and I'm building the product. Details stay private until launch.",stack:"Web app"},
-  {id:"adunni",name:"Adunni Hair Studio",kind:"site",sub:"Booking site and shop",status:"In progress",url:"/demos/adunni/",host:"demo",shot:"shots/adunni.jpg",
-   desc:"A hair studio site where clients shop products and book braids, installs, ponytails, revamps, consultations and styling. Fixed time slots with one client per slot, so the stylist can never be double-booked.",stack:"HTML, CSS, JavaScript, live availability"},
-  {id:"altamar",name:"Altamar Privé",kind:"site",sub:"Sailing charters, Ensenada, Mexico",status:"Pitch demo",url:"/demos/altamar/",host:"demo",shot:"shots/altamar.jpg",
-   desc:"A multi-page site for a luxury sailing charter business: the fleet, sunset and winery cruises, partner wineries and a booking request flow, with an English and Spanish switch.",stack:"HTML, CSS, JavaScript, English/Spanish"},
-  {id:"primeautos",name:"Prime Autos Lagos",kind:"site",sub:"Car dealer website",status:"Demo",url:"/demos/primeautos/",host:"demo",shot:"shots/primeautos.jpg",
-   desc:"A website for Lagos car dealers: every car on the yard with real photos, mileage and the price on the glass, filters by brand and budget, and one-tap call or WhatsApp. Built to pitch dealers like BimBim Autos.",stack:"HTML, CSS, JavaScript, WhatsApp"},
-  {id:"isinmi",name:"Isinmi Stays",kind:"site",sub:"Short-let booking website",status:"Demo",url:"/demos/isinmi/",host:"demo",shot:"shots/isinmi.jpg",
-   desc:"A booking site for short-let hosts in Ikoyi, Lekki and Victoria Island. Guests pick dates, see the real price and book straight with the host on WhatsApp.",stack:"HTML, CSS, JavaScript, WhatsApp"},
-  {id:"fitcheck",name:"FitCheck",kind:"app",sub:"AI stylist, my own product",status:"Back soon",color:["#7b5cff","#3b2a8f"],mark:"Fc",
-   desc:"An AI stylist. Upload your wardrobe, get outfits built from what you already own, and plan what to wear for the week. Paid plans with usage limits.",stack:"Claude API, Supabase, Cloudinary, Paystack subscriptions"},
   {id:"eirlyn",name:"Eirlyn",kind:"app",sub:"Platform for the US and UK",status:"MVP complete",color:["#1f6f6b","#0e3b43"],mark:"Ei",
    desc:"Legacy and estate planning: an investment dashboard, time-locked Legacy Capsules, a beneficiary portal, identity checks and an admin dashboard.",stack:"React, TypeScript, Supabase, Stripe, Persona/Onfido"},
   {id:"nostalgic",name:"Nostalgic Ambition",kind:"store",sub:"Online store, my own label",status:"Live",url:"https://nostalgicambition.com",host:"nostalgicambition.com",color:["#1c1c1c","#3d3a33"],mark:"NA",
    desc:"A Lagos streetwear label's store built around limited drops: password-gated releases, a polaroid-style product grid, Paystack checkout, order tracking and an admin panel.",stack:"Supabase, Paystack, Resend, Cloudinary, Netlify"},
   {id:"sadora",name:"Sadora Beauty Hub",kind:"site",sub:"Client, beauty studio in Ajah",status:"Live",url:"https://sadora-beauty-hub.akomssammy.workers.dev",host:"sadora-beauty-hub",color:["#e7b7c1","#b0697a"],mark:"Sb",
    desc:"A website for a beauty studio in Ajah: online booking that can never double-book a chair, a product shop with checkout to WhatsApp, and an admin the owner runs from her phone. Built mobile-first, because that's where her clients find her.",stack:"HTML, CSS, JavaScript, Supabase, Cloudflare"},
-  {id:"sino",name:"Sino Africa Trading",kind:"site",sub:"Client, trade company in Abuja",status:"Live",url:"https://sinoafrica.netlify.app",host:"sinoafrica.netlify.app",shot:"shots/sino.jpg",
-   desc:"A five-page website for a China–Nigeria trade and logistics company, explaining its services and how importing with them works.",stack:"HTML, CSS, JavaScript, Netlify"},
-  {id:"dcrclothier",hidden:true,name:"DCR Clothier",kind:"store",sub:"Online store",status:"Live",url:"https://dcrclothier.netlify.app",host:"dcrclothier.netlify.app",shot:"shots/dcrclothier.jpg",
-   desc:"A streetwear store with product management and an admin panel for stock and orders.",stack:"Supabase, JavaScript"},
   {id:"olawaleos",name:"OlawaleOS",kind:"site",sub:"This portfolio",status:"Live",url:"https://olawale.nostalgicambition.com",host:"olawale.nostalgicambition.com",color:["#2b385f","#0f1529"],mark:"AO",
    desc:"The site you're using: a desktop in the browser with draggable windows, a WebGL phone, a character-art wallpaper that follows the Lagos sky, three languages and an AI terminal. Hand-written, no framework.",stack:"HTML, CSS, JavaScript, three.js, Claude API, Netlify Functions"}
 ];
 PROJECTS=PROJECTS.filter(function(p){ return !p.hidden; });
 var LAB=[
-  {id:"ukbookings",name:"UK vendor bookings",kind:"lab",sub:"Deposit booking platform, South London",status:"Idea",color:["#3d5afe","#1a237e"],mark:"UK",
-   desc:"Bookings with deposits for African and Caribbean restaurants and hair and beauty vendors in South London, built on the CityPulse engine. Each vendor sets their own deposit and cancellation rules.",stack:"Expo (web now, iOS and Android later)"},
-  {id:"aimodels",name:"AI model agency",kind:"lab",sub:"Virtual models for brands",status:"Idea",color:["#ec407a","#6a1b4d"],mark:"AI",
-   desc:"An agency where every model is AI-generated, with consistent identities that brands can license for campaigns and content.",stack:"Image generation"},
-  {id:"truckerhub",name:"Trucker Hub",kind:"lab",sub:"Apps for US truck drivers",status:"Idea",color:["#ff9800","#8d4b00"],mark:"TH",
-   desc:"A community app for drivers on the road: a nearby room for alerts like accidents or full parking, and a road-buddy room that pairs drivers heading the same way for voice chat.",stack:"Mobile, location-based rooms"}
 ];
 var ALL=PROJECTS.concat(LAB);
 /* ================= case studies (Selected work) ================= */
-// The four flagship projects, told as case studies. Facts only: nothing here is invented.
+// The flagship projects, told as case studies. Facts only: nothing here is invented.
 var CASES=[
-  {id:"staye",n:"01",name:"STAYÉ",tag:"Luxury apartment booking platform",shot:"shots/staye.jpg",url:"https://staye.netlify.app",
-   problem:"Visitors flying into Lagos struggle to find short-let apartments they can trust, and apartment owners have no channel that proves their quality.",
-   built:"A booking platform for verified luxury apartments: an own-brand collection plus outside vendors who pay a monthly membership and only go live after an in-person inspection.",
-   features:["Live availability with 30-minute holds, so two guests can never book the same night","Paystack payments, split automatically between vendor and platform, with commission","Vendor memberships billed monthly; listings hide automatically if a payment lapses","Seasonal pricing (e.g. December rates) and Airbnb / Booking.com calendar sync","Concierge extras and packages: airport pickup, driver, chef, stocked fridge","Verified reviews, guest arrival guide, admin and vendor dashboards"],
-   stack:["Next.js","TypeScript","Prisma","PostgreSQL (Supabase)","Paystack (subaccounts, plans, webhooks)","Resend","Cloudinary"],
-   arch:["Guest browser","Next.js app (server-rendered)","PostgreSQL","Paystack: payments, splits, subscriptions","Signed webhooks confirm bookings"],
-   eng:["71 automated end-to-end checks across guests, vendors and seasonal pricing/calendar sync","Database advisory locks prevent double booking under concurrency","Webhook signatures verified (HMAC) and payment amounts checked before confirming","Idempotent confirmation: repeat webhooks never double-charge or double-book","Schema changes shipped as tested SQL update files"]},
-  {id:"leadforge",n:"02",name:"LeadForge",tag:"AI lead finder for web agencies",color:["#2b385f","#0f1529"],mark:"LF",
-   problem:"Finding businesses that need a better website, and writing a pitch that isn't generic, takes hours of manual checking per lead.",
-   built:"A platform that finds businesses, reads their websites the way a customer would, scores the opportunity, collects every contact route and drafts the outreach.",
-   features:["Finds leads with Google Places search or a spreadsheet; businesses with no website rank first","Reads the homepage plus contact, about and services pages, in a real browser when the site is built with JavaScript","Collects emails, phones, WhatsApp, social profiles, address and opening hours","Website and opportunity scores, recommended offer and sales angle","Ready-to-send WhatsApp sequence and email that only state what it is sure of","Pipeline from new to won, with notes and a log of messages sent"],
-   stack:["TypeScript","Node.js","Cloudflare Workers + Browser Rendering","PostgreSQL (Supabase via Hyperdrive)","Claude API","Apify (fallback)"],
-   arch:["Discovery: Places API / CSV","Queue in PostgreSQL","Worker every minute","Browser rendering, then Apify fallback","Scores, contacts and drafts in the dashboard"],
-   eng:["49 automated tests, including database-backed API tests","Job queue with SELECT … FOR UPDATE SKIP LOCKED, retries with back-off","SSRF protection on every request, including browser sub-requests","De-duplication by source ID and website domain on every import","Findings carry a confidence level so outreach never over-claims"]},
-  {id:"digitalschool",n:"03",name:"Digital School",tag:"Subscription learning platform",shot:"shots/digitalschool.jpg",url:"https://japasch.netlify.app",
+  {id:"digitalschool",n:"01",name:"Digital School",tag:"Subscription learning platform",shot:"shots/digitalschool.jpg",url:"https://japasch.netlify.app",
    problem:"People want skills that US and UK companies pay for, but most courses stop at videos, with no practice, feedback or proof employers trust.",
    built:"A subscription school where learners take courses, submit practical tasks that get graded, and earn certificates that anyone can verify.",
    features:["Paid memberships with Paystack","Course builder for lessons and practical tasks","Grading queue with feedback to learners","Certificates with a public verification page","Learner management and analytics"],
    stack:["Next.js","PostgreSQL (Supabase)","Prisma","Paystack","Netlify"],
    arch:["Learner","Next.js app","PostgreSQL","Paystack subscriptions","Certificate verification page"],
    eng:["Role-based access for learners, graders and admins","Relational data model for courses, tasks, submissions and certificates","Public certificate verification by ID"]},
-  {id:"nostalgic",n:"04",name:"Nostalgic Ambition",tag:"Drop-based fashion e-commerce",shot:"shots/nostalgic.jpg",url:"https://nostalgicambition.com",
+  {id:"nostalgic",n:"02",name:"Nostalgic Ambition",tag:"Drop-based fashion e-commerce",shot:"shots/nostalgic.jpg",url:"https://nostalgicambition.com",
    problem:"A streetwear label selling in limited drops needs scarcity and hype, without losing orders to DMs and screenshots.",
    built:"The label's own store, built around password-gated drops, with checkout, order tracking and an admin the team runs themselves.",
    features:["Password-gated drops and member sign-in","Polaroid-style product grid","Paystack checkout and WhatsApp ordering","Order and member emails","Admin for products, stock and orders, plus order tracking"],
@@ -105,7 +62,7 @@ var CASES=[
 ];
 // Real client words only. Add entries like {quote:"…", name:"…", role:"…, Company"} and proof.txt appears on the desktop.
 var TESTIMONIALS=[];
-var FEATURED=["staye","leadforge","digitalschool","nostalgic","citypulse","mayree","afrosteeze"];
+var FEATURED=["digitalschool","nostalgic","citypulse","mayree"];
 function proj(id){ for(var i=0;i<ALL.length;i++) if(ALL[i].id===id) return ALL[i]; }
 function sys(id){ for(var i=0;i<SYSTEM.length;i++) if(SYSTEM[i].id===id) return SYSTEM[i]; }
 
@@ -475,7 +432,7 @@ $("#pay").addEventListener("click",function(){
 renderOrder();
 
 /* ================= 3D phone ================= */
-var SHOW=["digitalschool","mayree","afrosteeze","omaq","citypulse","altamar","primeautos","isinmi"].map(proj), cur=0, phoneActive=false, three=null;
+var SHOW=["digitalschool","mayree","citypulse","nostalgic"].map(proj), cur=0, phoneActive=false, three=null;
 SHOW.forEach(function(p,i){ var d=document.createElement("button"); d.type="button"; d.setAttribute("aria-label","Show "+p.name); d.addEventListener("click",function(){ goShow(i); }); $("#dots").appendChild(d); });
 function caption(){
   var p=SHOW[cur]; $("#show-name").textContent=p.name; $("#show-link").href=p.url; $("#show-link").textContent=t("visit");
@@ -626,24 +583,20 @@ function localCommand(q){
 function offline(q){
   var s=q.toLowerCase(), has=function(re){ return re.test(s); };
   if(has(/price|cost|how much|budget|quote|₦|naira|£|\$|fee|charge/)) return {reply:"Every project is quoted on scope after a short chat, so you only pay for what your business needs. Tell Olawale what you sell and what customers should be able to do, and he'll send a quote, usually the same day.",open:["services"],cta:true};
-  if(has(/restaurant|food|kitchen|cater|order|menu|delivery/)) return {reply:"For restaurants, Olawale builds ordering sites where customers pay online and every order lands on your WhatsApp instantly. Try the live demo and see OMAQ Foods, a UK catering client.",open:["orders","p-omaq"],cta:true};
+  if(has(/restaurant|food|kitchen|cater|order|menu|delivery/)) return {reply:"For restaurants, Olawale builds ordering sites where customers pay online and every order lands on your WhatsApp instantly. Try the live demo.",open:["orders"],cta:true};
   if(has(/salon|beauty|book|appointment|studio|spa|barber/)) return {reply:"He builds booking sites with your services, prices and WhatsApp booking built in, mobile-first because that's where your clients are. Sadora Beauty Hub in Ajah is a good example.",open:["p-sadora"],cta:false};
   if(has(/app|mobile|android|ios|startup|mvp|saas|platform/)) return {reply:"Yes. He builds Android and iOS apps and startup MVPs end to end, from database to Play Store. CityPulse NG is his Lagos city app, and Eirlyn is an MVP for the US and UK market.",open:["p-citypulse","p-eirlyn"],cta:false};
-  if(has(/\bai\b|artificial|chatbot|gpt|claude/)) return {reply:"He builds AI features into real products. FitCheck is his AI stylist, and this terminal you're typing in is one too.",open:["p-fitcheck"],cta:false};
-  if(has(/china|chinese|import|mandarin|中文|你/)) return {reply:"Olawale speaks Mandarin and studied in China. He built the website for Sino Africa, a China–Nigeria trade company. 他会说中文，欢迎用中文联系他。",open:["p-sino"],cta:true};
+  if(has(/\bai\b|artificial|chatbot|gpt|claude/)) return {reply:"He builds AI features into real products. This terminal you're typing in is one, running on Claude.",open:["p-olawaleos"],cta:false};
+  if(has(/china|chinese|import|mandarin|中文|你/)) return {reply:"Olawale speaks Mandarin and studied in China. He was a retained developer for two trading companies there. 他会说中文，欢迎用中文联系他。",open:["story"],cta:true};
   if(has(/ẹ|ọ|ṣ|yoruba|yorùbá|bawo|e kaa/)) return {reply:"Bẹ́ẹ̀ni! Olawale ń sọ Yorùbá. Ó ń kọ́ ojú òpó wẹ́ẹ̀bù, ilé ìtajà orí ayélujára àti áàpù fún àwọn oníṣòwò. Kọ̀wé sí i lórí WhatsApp.",open:["about"],cta:true};
   if(has(/school|course|learn|teach|education|certificate|academy/)) return {reply:"Olawale built a full online school: subscriptions, courses, graded tasks, verifiable certificates and an admin course builder. It's live in beta as Digital School.",open:["p-digitalschool"],cta:false};
-  if(has(/hair|braid|wig|stylist/)) return {reply:"For hair and beauty businesses he builds booking sites with a product shop and fixed time slots, so a stylist can never be double-booked. Adunni Hair Studio is in progress, and Sadora Beauty Hub is live.",open:["p-adunni","p-sadora"],cta:false};
-  if(has(/car|dealer|auto|vehicle/)) return {reply:"For car dealers he builds sites showing every car with real photos, mileage and price, with filters and one-tap WhatsApp. Prime Autos Lagos is the demo.",open:["p-primeautos"],cta:true};
-  if(has(/short.?let|apartment|airbnb|hotel|stay|property|real estate/)) return {reply:"For short-let hosts he builds booking sites where guests pick dates, see the real price and book straight with you on WhatsApp. Isinmi Stays is the demo.",open:["p-isinmi"],cta:true};
-  if(has(/tour|boat|sail|travel|charter|spanish|mexico/)) return {reply:"He builds tourism and booking sites too, in more than one language. Altamar Privé is a sailing charter site in Mexico with an English and Spanish switch.",open:["p-altamar"],cta:false};
+  if(has(/hair|braid|wig|stylist/)) return {reply:"For hair and beauty businesses he builds booking sites with a product shop and fixed time slots, so a stylist can never be double-booked. Sadora Beauty Hub in Ajah is live.",open:["p-sadora"],cta:false};
   if(has(/bank|fintech|finance|payment app|money/)) return {reply:"He's currently building the customer web app for a US banking client, and he has built payments into almost every project with Paystack and Stripe.",open:["p-bankapp"],cta:false};
-  if(has(/idea|lab|next|future|partner/)) return {reply:"Here's his lab: ideas he's exploring next, open to the right partner.",open:["lab"],cta:true};
-  if(has(/store|shop|ecommerce|e-commerce|sell|fashion|cloth|bag|product/)) return {reply:"Online stores are his speciality: product pages, Paystack or Stripe checkout, and an admin panel you run yourself. Look at Mayree, a luxury handbag store, and AFRO STEEZE, a 20+ page fashion store.",open:["p-mayree","p-afrosteeze"],cta:false};
-  if(has(/uk|london|england|britain|stripe|usa|america/)) return {reply:"He works with UK and US clients remotely and overlaps fully with UK hours from Lagos. Payments run on Stripe, and OMAQ Foods is a UK client site.",open:["p-omaq"],cta:false};
+  if(has(/store|shop|ecommerce|e-commerce|sell|fashion|cloth|bag|product/)) return {reply:"Online stores are his speciality: product pages, Paystack or Stripe checkout, and an admin panel you run yourself. Look at Mayree, a luxury handbag store, and Nostalgic Ambition, a drop-based streetwear store.",open:["p-mayree","p-nostalgic"],cta:false};
+  if(has(/uk|london|england|britain|stripe|usa|america/)) return {reply:"He works with UK and US clients remotely and overlaps fully with UK hours from Lagos. Payments run on Stripe for UK and US customers.",open:["services"],cta:false};
   if(has(/how long|time|fast|deadline|when/)) return {reply:"It depends on scope, but you see a working preview early rather than waiting for the end. Share what you need and he'll give you a timeline with the quote.",open:["services"],cta:true};
-  if(has(/built|portfolio|projects|case stud/)) return {reply:"Start with the four case studies in selected-work: STAYÉ, LeadForge, Digital School and Nostalgic Ambition. Each shows the problem, what he built and how it works.",open:["selected"]};
-  if(has(/who|about|background|experience/)) return {reply:"Olawale is a product engineer and full-stack developer. He designs and builds websites, SaaS platforms, mobile apps and business systems end to end, and runs products of his own, like STAYÉ and LeadForge. He studied and worked in China before founding DCR Agency.",open:["story"],cta:false};
+  if(has(/built|portfolio|projects|case stud/)) return {reply:"Start with the case studies in selected-work: Digital School and Nostalgic Ambition. Each shows the problem, what he built and how it works.",open:["selected"]};
+  if(has(/who|about|background|experience/)) return {reply:"Olawale is a product engineer and full-stack developer. He designs and builds websites, SaaS platforms, mobile apps and business systems end to end, and runs products of his own, like Digital School and CityPulse NG. He studied and worked in China before founding DCR Agency.",open:["story"],cta:false};
   if(has(/work|built|portfolio|project|example/)) return {reply:"Here's his work folder: online stores, apps and business websites for clients in Nigeria, the UK and beyond.",open:["work"],cta:false};
   if(has(/hire|contact|whatsapp|email|talk|start|call|meet|book a/)) return {reply:"The fastest way is WhatsApp. Tell him what your business does and what you need. If you'd rather talk it through, book a 30-minute call at a time that suits you.",open:["contact"],cta:true};
   return {reply:"I can tell you what Olawale builds, show you examples, or help you start a project. Try asking about online stores, apps, restaurants, booking sites or pricing.",open:[],cta:false};
