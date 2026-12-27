@@ -33,6 +33,9 @@ async function gh(method, body) {
 }
 async function readData() {
   const res = await gh("GET");
+  // A 404 here almost always means the token can't see the repo (wrong repo, expired or under-scoped token),
+  // not that the tracker is empty. Say so instead of showing an empty tracker.
+  if (res.status === 404 && process.env.TRACKER_ALLOW_EMPTY !== "1") throw new Error("github_read_404");
   if (res.status === 404) return { data: { projects: [] }, sha: null };
   if (!res.ok) throw new Error("github_read_" + res.status);
   const j = await res.json();
@@ -114,7 +117,10 @@ exports.handler = async (event) => {
     }
     return json(409, { error: "Someone else changed the tracker. Try again." });
   } catch (e) {
-    console.error("tracker", e && e.message);
+    const msg = String(e && e.message);
+    console.error("tracker", msg);
+    if (/github_read_(401|403|404)/.test(msg))
+      return json(502, { error: "The tracker can't open its data. In Netlify, check TRACKER_GITHUB_TOKEN is valid and has Contents access to " + REPO + "." });
     return json(502, { error: "Couldn't reach the tracker data. Try again." });
   }
 };

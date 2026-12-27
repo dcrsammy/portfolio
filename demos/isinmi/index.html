@@ -390,7 +390,7 @@ const nf = n => "₦" + Math.round(n).toLocaleString("en-NG");
 const fmt = k => parse(k).toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"});
 const wa = t => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
 const $ = s => document.querySelector(s);
-function toast(t){ const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2800); }
+function toast(t){ const e = $("#toast"); const host = document.querySelector("dialog[open]") || document.body; if(e.parentNode !== host) host.appendChild(e); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 2800); }
 document.querySelectorAll("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
 $("#heroImg").src = IMGS.ngliving;
 
@@ -457,12 +457,14 @@ $("#check").addEventListener("submit", e => {
   e.preventDefault();
   const ci = $("#ci").value, co = $("#co").value;
   if(!ci || !co || co <= ci){ toast("Choose a checkout date after your check-in date."); return; }
+  if(ci < key(today)){ toast("Check-in can't be in the past."); return; }
+  if(Math.round((parse(co) - parse(ci)) / 864e5) < 2){ toast("Minimum stay is 2 nights."); return; }
   search = {ci, co, g:+$("#gs").value};
   $("#dateNote").textContent = `Showing prices for ${fmt(ci)} to ${fmt(co)}, ${search.g} ${search.g === 1 ? "guest" : "guests"}.`;
   renderUnits(); document.getElementById("stay").scrollIntoView();
 });
-$("#ci").min = key(today); $("#co").min = key(addDays(today,1));
-$("#ci").addEventListener("change", () => { $("#co").min = key(addDays(parse($("#ci").value),1)); if($("#co").value <= $("#ci").value) $("#co").value = key(addDays(parse($("#ci").value),2)); });
+$("#ci").min = key(today); $("#co").min = key(addDays(today,2));
+$("#ci").addEventListener("change", () => { if(!$("#ci").value) return; const minCo = key(addDays(parse($("#ci").value),2)); $("#co").min = minCo; if(!$("#co").value || $("#co").value < minCo) $("#co").value = minCo; });
 
 /* comparison */
 (function(){ const u = unit("lekki-2bed"); const us = u.base*3 + CLEANING; const them = Math.round(us * 1.16 / 1000) * 1000;
@@ -546,9 +548,17 @@ $("#dG").addEventListener("change", drawBook);
 $("#prevM").addEventListener("click", () => { view.m--; if(view.m < 0){ view.m = 11; view.y--; } drawBook(); });
 $("#nextM").addEventListener("click", () => { view.m++; if(view.m > 11){ view.m = 0; view.y++; } drawBook(); });
 $("#payBtn").addEventListener("click", () => {
+  if(!sel.ci || !sel.co) return;
   const q = quote(cur, sel.ci, sel.co);
+  if(q.clash){ toast("Some of those nights were just booked. Pick other dates."); sel = {ci:null, co:null}; drawBook(); return; }
+  /* hold the nights straight away so nobody else can book them */
+  const arr = S.taken[cur.id] = S.taken[cur.id] || [];
+  for(let d = parse(sel.ci); d < parse(sel.co); d = addDays(d,1)){ const k = key(d); if(!arr.includes(k)) arr.push(k); }
   S.requests.unshift({unit:cur.name, ci:sel.ci, co:sel.co, g:$("#dG").value, total:q.total}); save();
-  toast("Demo: secure card checkout (Paystack) opens here for " + nf(q.total/2) + ".");
+  const ci = sel.ci, co = sel.co;
+  sel = {ci:null, co:null}; drawBook(); renderUnits();
+  $("#sum").innerHTML = `<div class="hint"><b>Request sent for ${fmt(ci)} to ${fmt(co)}.</b> Those nights are now held for you. In the live site, secure card checkout (Paystack) opens here for the ${nf(q.total/2)} deposit.</div>`;
+  toast("Nights held. Deposit checkout opens here in the live site.");
 });
 $("#shareBtn").addEventListener("click", async () => {
   const url = location.href.split("#")[0] + "#stay-" + cur.id;
@@ -589,7 +599,7 @@ $("#hSave").addEventListener("click", () => {
 });
 
 renderUnits();
-if(location.hash.startsWith("#stay-")) openUnit(location.hash.slice(6));
+if(location.hash.startsWith("#stay-") && UNITS.some(u => u.id === location.hash.slice(6))) openUnit(location.hash.slice(6));
 </script>
 </body>
 </html>

@@ -499,7 +499,9 @@ const short = n => { const m = n/1e6; return "₦" + (m >= 100 ? Math.round(m) :
 const km = n => n ? n.toLocaleString("en-NG") + " km" : "Ask us";
 const wa = t => "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t);
 const title = c => c.year + " " + c.make + " " + c.model;
-function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
+const localKey = d => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const parseKey = k => { const [y,m,d] = k.split("-").map(Number); return new Date(y, m-1, d); };
+function toast(t){ const el = $("#toast"); const host = document.querySelector("dialog[open]") || document.body; if(el.parentNode !== host) host.appendChild(el); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
 document.querySelectorAll("[data-wa]").forEach(a => a.href = wa(a.dataset.wa));
 $("#credits").textContent = CREDITS;
 
@@ -588,7 +590,7 @@ function openCar(id){
   const m = monthly(c.price, 40, 12);
   $("#dMini").innerHTML = c.sold ? "" : `With a 40% deposit of <b>${short(c.price*.4)}</b>, pay about <b>${naira(m)}</b> a month for 12 months. <a href="#finance" data-close-go>Try other plans</a>`;
   $("#dMini").hidden = c.sold;
-  const d = new Date(); d.setDate(d.getDate()+1); $("#bDay").min = d.toISOString().slice(0,10); $("#bDay").value = d.toISOString().slice(0,10);
+  const d = new Date(); d.setDate(d.getDate()+1); $("#bDay").min = localKey(d); $("#bDay").value = localKey(d);
   if(!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
   history.replaceState(null, "", "#car-" + c.id);
@@ -596,7 +598,8 @@ function openCar(id){
 $("#dBookBtn").addEventListener("click", () => $("#dBooking").classList.toggle("on"));
 $("#dBooking").addEventListener("submit", e => {
   e.preventDefault();
-  const day = new Date($("#bDay").value).toLocaleDateString("en-NG", {weekday:"long", day:"numeric", month:"long"});
+  if(!$("#bDay").value || $("#bDay").value < $("#bDay").min){ toast("Pick a day from tomorrow onwards."); return; }
+  const day = parseKey($("#bDay").value).toLocaleDateString("en-NG", {weekday:"long", day:"numeric", month:"long"});
   window.open(wa(`Hello Prime Autos, I'd like to inspect the ${title(current)} on ${day}, ${$("#bTime").value}.`), "_blank", "noopener");
 });
 $("#dShare").addEventListener("click", async () => {
